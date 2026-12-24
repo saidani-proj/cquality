@@ -7,7 +7,6 @@
 #                                       also usable piped from the GitHub
 #                                       release, in which case it downloads
 #                                       the archive
-#   - SHA256SUMS : checksums of the generated artifacts
 #
 # The payload is prepared first by ../src/build.sh. Any previously generated
 # version is removed before rebuilding, so dist/ only ever holds the current
@@ -28,9 +27,8 @@ version="$(tr -d '[:space:]' < "$root/src/VERSION")"
 }
 archive="cquality-${version}.tar.gz"
 
-# Remove the previous version (archives, installers and checksums) before
-# rebuilding.
-rm -f "$here"/cquality-*.tar.gz "$here"/cquality-*-install.sh "$here/SHA256SUMS"
+# Remove the previous version (archives and installers) before rebuilding.
+rm -f "$here"/cquality-*.tar.gz "$here"/cquality-*-install.sh
 
 tmp="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/cquality-dist.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
@@ -62,14 +60,5 @@ installer="$here/cquality-${version}-install.sh"
 } > "$installer"
 chmod 755 "$installer"
 
-if command -v sha256sum > /dev/null 2>&1; then
-    (cd "$here" && sha256sum "$archive" "$(basename "$installer")" > SHA256SUMS)
-elif command -v shasum > /dev/null 2>&1; then
-    (cd "$here" && shasum -a 256 "$archive" "$(basename "$installer")" > SHA256SUMS)
-else
-    echo "warning: sha256sum/shasum not found; SHA256SUMS not generated" >&2
-fi
-
 echo "built $here/$archive"
 echo "built $installer"
-[ -f "$here/SHA256SUMS" ] && echo "built $here/SHA256SUMS"

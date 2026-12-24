@@ -801,12 +801,6 @@ archive="$(built_archive)"
 sum2="$(sha256sum "$archive" | cut -d' ' -f1)"
 assert_eq "$sum1" "$sum2" "archive checksum"
 ''',
-    "distribution.checksums": '''setup_env
-stage_project_copy
-build_project_copy >/dev/null
-assert_file_exists "$STAGED_PROJECT/dist/SHA256SUMS"
-( cd "$STAGED_PROJECT/dist" && sha256sum -c SHA256SUMS >/dev/null )
-''',
     "distribution.build_archive": '''setup_env
 stage_project_copy
 out="$(build_project_copy 2>&1)"; code=$?
@@ -831,7 +825,6 @@ for member in \\
     docker/run.tar.gz VERSION install.sh uninstall.sh; do
     assert_archive_contains "$archive" "$member"
 done
-assert_file_exists "$STAGED_PROJECT/dist/SHA256SUMS"
 case "$(tar -tvzf "$archive" bin/cquality.sh)" in
     *"-rwxr-xr-x"*) ;;
     *) fail "cquality.sh should be executable in the archive" ;;

@@ -408,8 +408,6 @@ cases:
         expect: archive contains bin/ (including the uninstaller payload), commands/, docker/, VERSION, install.sh and uninstall.sh with executable bits
       - name: reproducible_archive
         expect: two consecutive builds produce the same archive checksum
-      - name: checksums
-        expect: SHA256SUMS is generated and verifies the archive and installer
       - name: extracted_install
         expect: archive extracts to a tree whose install.sh installs a working cquality
       - name: self_contained_install

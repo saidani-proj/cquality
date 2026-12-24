@@ -20,7 +20,6 @@ for member in \
     docker/run.tar.gz VERSION install.sh uninstall.sh; do
     assert_archive_contains "$archive" "$member"
 done
-assert_file_exists "$STAGED_PROJECT/dist/SHA256SUMS"
 case "$(tar -tvzf "$archive" bin/cquality.sh)" in
     *"-rwxr-xr-x"*) ;;
     *) fail "cquality.sh should be executable in the archive" ;;

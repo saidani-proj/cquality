@@ -153,7 +153,7 @@ The source tree and the installed release share the same layout:
 - `src/docker/`: runtime payload (`run.sh`) and its reproducible archive.
 - `src/install.sh`, `src/uninstall.sh`: install and uninstall entry points.
 - `tests/`: functional test suite driven by `tests/CASES.yaml`.
-- `dist/build.sh`: release archive, self-contained installer and `SHA256SUMS`.
+- `dist/build.sh`: release archive and self-contained installer.
 
 Build, lint and test from the `main/` directory:
 
