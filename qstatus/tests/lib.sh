@@ -6,6 +6,8 @@
 # app/ (which has its own JUnit suite).
 TESTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$TESTS_DIR/.." && pwd)"
+REPO_DIR="$(cd "$PROJECT_DIR/.." && pwd)"
+WORKFLOW_FILE="$REPO_DIR/.github/workflows/qstatus-code-quality.yml"
 SRC_DIR="$PROJECT_DIR/src"
 DIST_DIR="$PROJECT_DIR/dist"
 
@@ -114,6 +116,24 @@ stage_project_copy() {
 
 build_src_copy() { (cd "$STAGED_PROJECT/src" && ./build.sh); }
 build_dist_copy() { (cd "$STAGED_PROJECT/dist" && ./build.sh); }
+
+# Extract the run script of the "Wait for SonarQube" step so tests exercise
+# the exact readiness loop used by the code-quality workflow.
+wait_for_sonarqube_step() {
+    python3 - "$WORKFLOW_FILE" <<'PY'
+import sys
+import yaml
+
+with open(sys.argv[1]) as stream:
+    workflow = yaml.safe_load(stream)
+for step in workflow["jobs"]["code-quality"]["steps"]:
+    if step.get("name") == "Wait for SonarQube":
+        sys.stdout.write(step["run"])
+        break
+else:
+    raise SystemExit("Wait for SonarQube step not found")
+PY
+}
 
 built_archive() {
     local f

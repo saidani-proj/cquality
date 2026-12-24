@@ -1,9 +1,9 @@
 # Tests — qstatus source tooling (`qstatus/src`)
 
 These tests cover the files around the Java app — `src/install.sh`,
-`src/uninstall.sh`, `src/build.sh`, `src/qstatus.sh` and the `dist/`
-packaging. The Java code in `app/` keeps its own JUnit suite in
-`app/src/test`.
+`src/uninstall.sh`, `src/build.sh`, `src/qstatus.sh`, the `dist/` packaging
+and the SonarQube readiness step of the code-quality workflow. The Java code
+in `app/` keeps its own JUnit suite in `app/src/test`.
 
 The test cases are described in [`CASES.yaml`](CASES.yaml) (tree of
 `name` / `command` / `context` / `expect` / `children`).

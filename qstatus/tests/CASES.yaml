@@ -135,3 +135,15 @@ cases:
         command: (see body)
         context: the installer is piped to bash, as with curl
         expect: uses the embedded archive, installs and --version works
+
+  - name: workflow
+    context: qstatus-code-quality.yml waits for SonarQube readiness before qstatus
+    children:
+      - name: wait_for_up
+        command: (see body)
+        context: the status endpoint fails, reports STARTING, then UP
+        expect: waits for UP before running qstatus with the user token
+      - name: wait_for_up_timeout
+        command: (see body)
+        context: the status endpoint never reports UP
+        expect: fails after 60 attempts without running qstatus
