@@ -26,7 +26,7 @@ at any time.
 Download and run the installer from the release with a single command:
 
 ```bash
-curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-1.0.0-install.sh | bash
+curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-install.sh | bash
 ```
 
 The installer is self-contained: the release archive is embedded in it, so it
@@ -34,7 +34,7 @@ installs without downloading anything else. Pass `--system` to install for
 every user on the machine:
 
 ```bash
-curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-1.0.0-install.sh | sudo bash -s -- --system
+curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-install.sh | sudo bash -s -- --system
 ```
 
 Check the installation:

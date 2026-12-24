@@ -15,8 +15,8 @@ This repository contains two complementary command-line tools built around
 Install both tools directly from the GitHub release:
 
 ```bash
-curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-1.0.0-install.sh | bash
-curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/qstatus-1.0.0-install.sh | bash
+curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-install.sh | bash
+curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/qstatus-install.sh | bash
 ```
 
 The installer is self-contained: the release archive is embedded in it, so it
@@ -24,7 +24,7 @@ installs without downloading anything else. Pass `--system` to install for
 every user on the machine:
 
 ```bash
-curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-1.0.0-install.sh | sudo bash -s -- --system
+curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-install.sh | sudo bash -s -- --system
 ```
 
 Then start SonarQube and check that it is ready:

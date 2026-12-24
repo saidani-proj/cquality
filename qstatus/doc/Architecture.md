@@ -237,7 +237,8 @@ demand.
 3. Creates `qstatus-<version>.tar.gz`.
 4. Builds `qstatus-<version>-install.sh` from the template with the archive
    encoded in base64 inserted in the installer's here-document, and creates the
-   versionless `qstatus-install.sh` symlink to it.
+   versionless `qstatus-install.sh` symlink to it, published for the stable
+   `releases/download/v1.0.0/qstatus-install.sh` link.
 
 The installer decodes the embedded archive both when run from disk and when
 piped through `curl` to bash, so no separate download is needed.
