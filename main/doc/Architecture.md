@@ -53,7 +53,7 @@ every command (`new`, `factory`, `config`, `start`, `stop`, `restart`, `status`,
 | `src/commands/` | One script per public command, plus internal helpers: `copy-from-container.sh`, `archive-config.sh`, `copy-to-container.sh`. |
 | `src/docker/` | `run.sh` executed inside the container, `archive-run.sh` build helper, and the generated `run.tar.gz`. |
 | `src/` | `VERSION`, `build.sh`, `install.sh`, `uninstall.sh`. |
-| `dist/` | Release builder, installer template, generated archive and installer. |
+| `dist/` | Release builder, installer template, generated archive, versioned installer and versionless `cquality-install.sh` alias. |
 | `tests/` | `CASES.yaml`, test generator, harness, mock Docker and generated cases. |
 | `doc/` | [User manual](User-manual.md) and this architecture document. |
 | `.github/workflows/cquality-build+test.yml` (repository root) | Lint, build and test pipeline. |
@@ -179,7 +179,8 @@ installer all read it.
 - `dist/build.sh` stages `bin/`, `commands/`, `docker/`, `VERSION`,
   `install.sh` and `uninstall.sh`, then creates the release archive with stable
   tar metadata and `gzip -9n` so builds are reproducible. It also creates the
-  self-contained installer.
+  self-contained versioned installer and its versionless `cquality-install.sh`
+  alias for stable `releases/latest/download` links.
 - The installer decodes the archive embedded in its here-document, both when
   run from disk and when piped through `curl` to bash.
 

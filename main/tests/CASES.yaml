@@ -403,7 +403,7 @@ cases:
     children:
       - name: build_archive
         command: ./dist/build.sh
-        expect: builds cquality-1.0.0.tar.gz
+        expect: builds cquality-1.0.0.tar.gz and the installers
       - name: archive_layout
         expect: archive contains bin/ (including the uninstaller payload), commands/, docker/, VERSION, install.sh and uninstall.sh with executable bits
       - name: reproducible_archive

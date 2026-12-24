@@ -26,4 +26,4 @@ clean:
 	rm -rf qstatus/app/target
 	rm -f qstatus/src/*.jar
 	rm -f qstatus/dist/*.tar.gz qstatus/dist/*-install.sh
-	rm -f main/dist/cquality-*.tar.gz main/dist/cquality-*-install.sh
+	rm -f main/dist/cquality-*.tar.gz main/dist/cquality-*-install.sh main/dist/cquality-install.sh

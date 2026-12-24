@@ -7,6 +7,8 @@
 #                                           as base64); works from disk or piped
 #                                           from the GitHub release without
 #                                           downloading the archive separately
+#   - qstatus-install.sh : versionless copy of the current installer for
+#                          stable "latest" download links
 #
 # The sources are built first by ../src/build.sh, which stages the runnable
 # jar in src/. This script then packages that jar. Any previously generated
@@ -35,7 +37,8 @@ archive="qstatus-${version}.tar.gz"
 installer="qstatus-${version}-install.sh"
 
 # Remove the previous version (archives and installers) before rebuilding.
-rm -f "$here"/qstatus-*.tar.gz "$here"/qstatus-*-install.sh
+rm -f "$here"/qstatus-*.tar.gz "$here"/qstatus-*-install.sh \
+    "$here/qstatus-install.sh"
 
 tmp="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/qstatus-dist.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
@@ -64,5 +67,11 @@ awk -v version="$version" -v payload="$tmp/$archive.b64" '
 ' "$here/qstatus-install.template.sh" >"$here/$installer"
 chmod 755 "$here/$installer"
 
+# Versionless alias for stable release/latest installation links.
+latest_installer="$here/qstatus-install.sh"
+cp "$here/$installer" "$latest_installer"
+chmod 755 "$latest_installer"
+
 echo "built $here/$archive"
 echo "built $here/$installer"
+echo "built $latest_installer"

@@ -34,7 +34,7 @@ The installed command is `qstatus`.
 Download and run the installer from the release with a single command:
 
 ```bash
-curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/qstatus-1.0.0-install.sh | bash
+curl -fsSL https://github.com/saidani-proj/cquality/releases/latest/download/qstatus-install.sh | bash
 ```
 
 The installer is self-contained: it installs the archive embedded in the file
@@ -42,7 +42,7 @@ both when run from disk and when piped through `curl`. Pass `--system` to
 install for every user on the machine:
 
 ```bash
-curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/qstatus-1.0.0-install.sh | sudo bash -s -- --system
+curl -fsSL https://github.com/saidani-proj/cquality/releases/latest/download/qstatus-install.sh | sudo bash -s -- --system
 ```
 
 ### Uninstall

@@ -7,6 +7,8 @@
 #                                       works from disk or piped from the
 #                                       GitHub release without downloading
 #                                       the archive separately
+#   - cquality-install.sh : versionless copy of the current installer for
+#                           stable "latest" download links
 #
 # The payload is prepared first by ../src/build.sh. Any previously generated
 # version is removed before rebuilding, so dist/ only ever holds the current
@@ -28,7 +30,8 @@ version="$(tr -d '[:space:]' < "$root/src/VERSION")"
 archive="cquality-${version}.tar.gz"
 
 # Remove the previous version (archives and installers) before rebuilding.
-rm -f "$here"/cquality-*.tar.gz "$here"/cquality-*-install.sh
+rm -f "$here"/cquality-*.tar.gz "$here"/cquality-*-install.sh \
+    "$here/cquality-install.sh"
 
 tmp="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/cquality-dist.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
@@ -64,5 +67,11 @@ awk -v version="$version" -v payload="$tmp/$archive.b64" '
 ' "$here/cquality-install.template.sh" > "$installer"
 chmod 755 "$installer"
 
+# Versionless alias for stable release/latest installation links.
+latest_installer="$here/cquality-install.sh"
+cp "$installer" "$latest_installer"
+chmod 755 "$latest_installer"
+
 echo "built $here/$archive"
 echo "built $installer"
+echo "built $latest_installer"

@@ -115,7 +115,7 @@ cases:
     children:
       - name: build_archive
         command: ./dist/build.sh
-        expect: builds qstatus-1.0.0.tar.gz and the installer
+        expect: builds qstatus-1.0.0.tar.gz and the installers
       - name: archive_layout
         command: (see body)
         expect: bin/ contains the launcher and the jar, plus install.sh and uninstall.sh
