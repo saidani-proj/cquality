@@ -90,6 +90,7 @@ stage_project_copy() {
     export STAGED_PROJECT="$TEST_DIR/staged-project"
     mkdir -p "$STAGED_PROJECT"
     cp -R "$PROJECT_DIR/src" "$PROJECT_DIR/dist" "$STAGED_PROJECT/"
+    cp "$PROJECT_DIR/.shellcheckrc" "$STAGED_PROJECT/"
 }
 
 build_project_copy() { (cd "$STAGED_PROJECT/dist" && ./build.sh); }

@@ -41,14 +41,14 @@ jobs:
         run: cquality new ./qstatus/cquality/configs --image sonarqube:26.12.0.136340-community
 
       - name: Wait for SonarQube
-        run: qstatus --check --count 60 --sleep 10000
+        run: qstatus --check --count 60 --sleep 10000 --token squ_35868a6b6f9de9b07c7b2659881ca1a94434a119
 
       - name: Build, Test & Analyze
         working-directory: qstatus/app
-        run: ./mvnw -B jacoco:prepare-agent test sonar:sonar
+        run: ./mvnw -B jacoco:prepare-agent test sonar:sonar -Dsonar.token=sqa_f1a4114373ce5ca162cd0f6adabbb8a78efe0269
 
       - name: Check issues
-        run: qstatus -r --path ./sonarqube-issues.html --project:org.qstatus:qstatus ./qstatus/app
+        run: qstatus -r --path ./sonarqube-issues.html --project:org.qstatus:qstatus ./qstatus/app --token squ_35868a6b6f9de9b07c7b2659881ca1a94434a119
 
       - name: Upload report
         if: failure()

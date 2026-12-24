@@ -26,7 +26,7 @@ while IFS= read -r -d '' script; do
 done < <(find "$here" -name '*.sh' -type f -print0)
 
 if command -v shellcheck >/dev/null 2>&1; then
-    shellcheck -x "${scripts[@]}"
+    shellcheck -x -P SCRIPTDIR "${scripts[@]}"
 else
     echo "note: shellcheck not found; skipping"
 fi
