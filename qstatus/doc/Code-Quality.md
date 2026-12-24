@@ -10,8 +10,8 @@ The workflow runs 11 steps in
 5. **Install qstatus** — install the built tool with `--system`.
 6. **Prepare SonarQube host** — raise `vm.max_map_count`.
 7. **Start SonarQube** — start *SonarQube* with `cquality new`.
-8. **Wait for SonarQube** — wait for the analysis queue with
-   `qstatus --check --count 60 --sleep 10000`.
+8. **Wait for SonarQube** — wait for `/api/system/status` to report `UP`, then
+   wait for the analysis queue with `qstatus --check --count 60 --sleep 10000`.
 9. **Build, Test & Analyze** — run
    `./mvnw -B jacoco:prepare-agent test sonar:sonar` in `qstatus/app`.
 10. **Check issues** — run `qstatus -r --path ./sonarqube-issues.html` with
