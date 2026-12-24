@@ -7,7 +7,8 @@ set -uo pipefail
 source "$(cd "$(dirname "$0")/.." && pwd)/lib.sh"
 setup_env
 "$INSTALL_SH" >/dev/null
-out="$("$HOME/.local/bin/qstatus-uninstall" 2>&1)"; code=$?
+out="$("$HOME/.local/bin/qstatus-uninstall" 2>&1)"
+code=$?
 assert_eq "$code" "0" "exit code"
 assert_contains "$out" "removed qstatus from"
 assert_file_missing "$HOME/.local/bin/qstatus"

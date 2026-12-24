@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Case:   install.default_user
 # Command: ./install.sh
-# Context: 
+# Context:
 # Expect:  installs launcher and jar in ~/.local/lib/qstatus/bin, symlink in ~/.local/bin
 set -uo pipefail
 source "$(cd "$(dirname "$0")/.." && pwd)/lib.sh"
 setup_env
-out="$("$INSTALL_SH" 2>&1)"; code=$?
+out="$("$INSTALL_SH" 2>&1)"
+code=$?
 assert_eq "$code" "0" "exit code"
 assert_contains "$out" "installed qstatus to"
 assert_contains "$out" "installed uninstaller to"

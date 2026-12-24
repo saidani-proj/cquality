@@ -7,7 +7,8 @@ set -uo pipefail
 source "$(cd "$(dirname "$0")/.." && pwd)/lib.sh"
 setup_env
 if [ "$(id -u)" = "0" ]; then skip "already root"; fi
-out="$("$INSTALL_SH" --system 2>&1)"; code=$?
+out="$("$INSTALL_SH" --system 2>&1)"
+code=$?
 assert_eq "$code" "1" "exit code"
 assert_contains "$out" "requires root"
 

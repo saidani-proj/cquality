@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Case:   distribution.archive_layout
 # Command: (see body)
-# Context: 
+# Context:
 # Expect:  bin/ contains the launcher and the jar, plus install.sh and uninstall.sh
 set -uo pipefail
 source "$(cd "$(dirname "$0")/.." && pwd)/lib.sh"

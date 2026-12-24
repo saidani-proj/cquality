@@ -102,7 +102,7 @@ stage_project_copy() {
     cp "$TEST_DIR/mock-bin/mvnw" "$STAGED_PROJECT/app/mvnw"
     chmod 755 "$STAGED_PROJECT/app/mvnw"
     rm -f "$STAGED_PROJECT/src"/*.jar
-    printf 'fake jar\n' > "$STAGED_PROJECT/src/$JAR_NAME"
+    printf 'fake jar\n' >"$STAGED_PROJECT/src/$JAR_NAME"
     export SRC_DIR="$STAGED_PROJECT/src"
     export DIST_DIR="$STAGED_PROJECT/dist"
     export INSTALL_SH="$SRC_DIR/install.sh"

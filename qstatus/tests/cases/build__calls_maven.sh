@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Case:   build.calls_maven
 # Command: ./build.sh
-# Context: 
+# Context:
 # Expect:  app/mvnw is called with -DskipTests package
 set -uo pipefail
 source "$(cd "$(dirname "$0")/.." && pwd)/lib.sh"

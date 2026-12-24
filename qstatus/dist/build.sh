@@ -55,7 +55,7 @@ tar -czf "$here/$archive" -C "$tmp" bin install.sh uninstall.sh
 # Build the self-contained installer: the template with the version filled
 # in and the archive encoded in base64 inserted where the installer decodes
 # its embedded here-document.
-base64 "$here/$archive" > "$tmp/$archive.b64"
+base64 "$here/$archive" >"$tmp/$archive.b64"
 awk -v version="$version" -v payload="$tmp/$archive.b64" '
     $0 == "#__ARCHIVE_BELOW__" {
         while ((getline line < payload) > 0) print line

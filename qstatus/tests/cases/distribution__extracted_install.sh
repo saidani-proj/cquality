@@ -11,11 +11,13 @@ build_dist_copy >/dev/null 2>&1 || fail "dist build failed"
 archive="$(built_archive)"
 mkdir -p "$TEST_DIR/extract"
 tar -xzf "$archive" -C "$TEST_DIR/extract"
-out="$(cd "$TEST_DIR/extract" && ./install.sh 2>&1)"; code=$?
+out="$(cd "$TEST_DIR/extract" && ./install.sh 2>&1)"
+code=$?
 assert_eq "$code" "0" "exit code"
 assert_contains "$out" "installed qstatus to"
 assert_file_exists "$HOME/.local/lib/qstatus/bin/$JAR_NAME"
-out="$("$HOME/.local/bin/qstatus" --version 2>&1)"; code=$?
+out="$("$HOME/.local/bin/qstatus" --version 2>&1)"
+code=$?
 assert_eq "$code" "0" "exit code"
 assert_contains "$out" "1.0.0"
 

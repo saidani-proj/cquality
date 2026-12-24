@@ -9,7 +9,8 @@ setup_env
 mkdir -p "$HOME/.local/bin"
 chmod 555 "$HOME/.local/bin"
 if [ "$(id -u)" = "0" ]; then skip "root bypasses permission bits"; fi
-out="$("$INSTALL_SH" 2>&1)"; code=$?
+out="$("$INSTALL_SH" 2>&1)"
+code=$?
 assert_eq "$code" "1" "exit code"
 assert_contains "$out" "is not writable"
 [ ! -e "$HOME/.local/lib/qstatus" ] || fail "nothing should be installed"

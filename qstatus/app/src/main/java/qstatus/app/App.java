@@ -70,11 +70,13 @@ public class App {
     showHelpItem("   --check, -c           Check if SonarQube instance responds");
     showHelpItem("   --count N             Attemps count before showing failure, default value : 20");
     showHelpItem("   --sleep MS            Time in milliseconds between two attemps, default value : 5000");
-    showHelpItem("   --fail-on SEVERITY    Lowest severity that fails the check: blocker, critical, major, minor or info");
+    showHelpItem("   --fail-on SEVERITY    Lowest severity that fails the check: blocker, critical, major, minor"
+        + " or info");
     showHelpItem("                         default value : info (any issue fails)");
     showHelpItem("   --report, -r          Create HTML report, delete previous report if no issue");
     showHelpItem("   --path PATH           HTML report path and name, default value : sonarqube-issues.html");
-    showHelpItem("   --project:KEY SRC_DIR Pair of key/value project, used in code preview. Can be specified multiple times");
+    showHelpItem("   --project:KEY SRC_DIR Pair of key/value project, used in code preview."
+        + " Can be specified multiple times");
     showHelpItem("   --encoding, -e        HTML report previews encoding, default value : UTF-8");
     showHelpSeparator();
     showHelpItem("Exit codes : 0 no issue, 1 issues found, 2 error");

@@ -13,11 +13,13 @@ installer="${archive%.tar.gz}-install.sh"
 [ -x "$installer" ] || fail "build.sh should produce an executable installer"
 mkdir -p "$TEST_DIR/solo"
 cp "$installer" "$TEST_DIR/solo/"
-out="$(cd "$TEST_DIR/solo" && ./"$(basename "$installer")" 2>&1)"; code=$?
+out="$(cd "$TEST_DIR/solo" && ./"$(basename "$installer")" 2>&1)"
+code=$?
 assert_eq "$code" "0" "exit code"
 assert_contains "$out" "installed qstatus to"
 assert_file_exists "$HOME/.local/lib/qstatus/bin/$JAR_NAME"
-out="$("$HOME/.local/bin/qstatus" --version 2>&1)"; code=$?
+out="$("$HOME/.local/bin/qstatus" --version 2>&1)"
+code=$?
 assert_eq "$code" "0" "exit code"
 assert_contains "$out" "1.0.0"
 

@@ -45,7 +45,7 @@ require_docker() {
 }
 
 container_exists() {
-    docker ps -a --format '{{.Names}}' 2>/dev/null | grep -Fxq "$1"
+    docker ps -a --format '{{.Names}}' 2>/dev/null | grep -Fx "$1" >/dev/null
 }
 
 require_container() {
