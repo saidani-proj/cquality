@@ -15,8 +15,9 @@ at any time.
 - [Docker](https://www.docker.com).
 - `bash`, standard coreutils (`mktemp`, `realpath`, `stat`, ...), `tar`, `gzip`
   and `base64`. The installer explicitly checks for `tar`, `gzip` and `base64`.
-- `curl` or `wget` when installing by piping the release installer from a URL
-  (`curl | bash`).
+- `curl` or `wget` when fetching the release installer to pipe it to bash
+  (`curl | bash`); the installer itself embeds the archive and downloads
+  nothing.
 
 ## Installation
 
@@ -28,8 +29,9 @@ Download and run the installer from the release with a single command:
 curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-1.0.0-install.sh | bash
 ```
 
-The installer downloads the matching release archive before installing. Pass
-`--system` to install for every user on the machine:
+The installer is self-contained: the release archive is embedded in it, so it
+installs without downloading anything else. Pass `--system` to install for
+every user on the machine:
 
 ```bash
 curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-1.0.0-install.sh | sudo bash -s -- --system

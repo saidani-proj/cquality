@@ -26,7 +26,7 @@ Functional command tests run against a staged copy of the layout shared by the
 source tree and the installed release (`bin/`, `commands/`, `docker/` side by
 side). Install/uninstall and distribution tests exercise the real scripts,
 including running the installer piped to `bash` (the `curl | bash` path,
-against a `file://` release URL).
+which uses the archive embedded in the installer).
 
 From the repository root, `make test` regenerates and runs the suite, while
 `make lint` runs ShellCheck and shfmt.

@@ -864,8 +864,7 @@ build_project_copy >/dev/null
 archive="$(built_archive)"
 installer="${archive%.tar.gz}-install.sh"
 [ -x "$installer" ] || fail "build.sh should produce an executable installer"
-if ! command -v curl > /dev/null 2>&1; then skip "curl not available"; fi
-out="$(cat "$installer" | CQUALITY_RELEASE_BASE_URL="file://$STAGED_PROJECT/dist" bash 2>&1)"; code=$?
+out="$(cat "$installer" | bash 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
 assert_contains "$out" "installed cquality to"
 out="$("$HOME/.local/bin/cquality" --version 2>&1)"; code=$?

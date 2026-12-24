@@ -235,11 +235,11 @@ demand.
 1. Calls `src/build.sh` to produce the jar.
 2. Stages `bin/qstatus.sh`, the jar, `install.sh` and `uninstall.sh`.
 3. Creates `qstatus-<version>.tar.gz`.
-4. Builds `qstatus-<version>-install.sh` from the template plus the
-   archive encoded in base64 after the `#__ARCHIVE_BELOW__` marker.
+4. Builds `qstatus-<version>-install.sh` from the template with the archive
+   encoded in base64 inserted in the installer's here-document.
 
-Run from disk, the installer decodes the embedded archive. Piped through
-`curl`, it downloads the matching archive from the GitHub release instead.
+The installer decodes the embedded archive both when run from disk and when
+piped through `curl` to bash, so no separate download is needed.
 
 ## Tests and CI
 

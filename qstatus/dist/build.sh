@@ -4,9 +4,9 @@
 #                                       available on all Linux distros)
 #   - qstatus-<version>-install.sh : self-contained installer
 #                                           (template plus the archive embedded
-#                                           as base64); also usable piped from
-#                                           the GitHub release, in which case it
-#                                           downloads the archive
+#                                           as base64); works from disk or piped
+#                                           from the GitHub release without
+#                                           downloading the archive separately
 #
 # The sources are built first by ../src/build.sh, which stages the runnable
 # jar in src/. This script then packages that jar. Any previously generated
@@ -50,14 +50,18 @@ chmod 755 "$tmp/install.sh" "$tmp/uninstall.sh" "$tmp/bin/qstatus.sh"
 
 tar -czf "$here/$archive" -C "$tmp" bin install.sh uninstall.sh
 
-# Build the self-contained installer: the template (with the version filled
-# in, for the download fallback) followed by the archive encoded in base64,
-# after a marker line that the installer looks for.
-{
-    sed "s|@VERSION@|$version|g" "$here/qstatus-install.template.sh"
-    printf '\n#__ARCHIVE_BELOW__\n'
-    base64 "$here/$archive"
-} >"$here/$installer"
+# Build the self-contained installer: the template with the version filled
+# in and the archive encoded in base64 inserted where the installer decodes
+# its embedded here-document.
+base64 "$here/$archive" > "$tmp/$archive.b64"
+awk -v version="$version" -v payload="$tmp/$archive.b64" '
+    $0 == "#__ARCHIVE_BELOW__" {
+        while ((getline line < payload) > 0) print line
+        close(payload)
+        next
+    }
+    { gsub(/@VERSION@/, version); print }
+' "$here/qstatus-install.template.sh" >"$here/$installer"
 chmod 755 "$here/$installer"
 
 echo "built $here/$archive"

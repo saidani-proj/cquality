@@ -414,4 +414,4 @@ cases:
         command: ./dist/cquality-1.0.0-install.sh
         expect: builds a single-file installer that installs cquality without an archive next to it
       - name: piped_install
-        expect: the installer piped to bash downloads the release archive and installs cquality
+        expect: the installer piped to bash uses the embedded archive and installs cquality

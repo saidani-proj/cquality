@@ -180,8 +180,8 @@ installer all read it.
   `install.sh` and `uninstall.sh`, then creates the release archive with stable
   tar metadata and `gzip -9n` so builds are reproducible. It also creates the
   self-contained installer.
-- Run from disk, the installer decodes the archive embedded after its marker.
-  Piped through `curl`, it downloads the matching release archive instead.
+- The installer decodes the archive embedded in its here-document, both when
+  run from disk and when piped through `curl` to bash.
 
 ## Tests and CI
 

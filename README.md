@@ -19,8 +19,9 @@ curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cqu
 curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/qstatus-1.0.0-install.sh | bash
 ```
 
-The installer downloads the matching release archive and installs it. Pass
-`--system` to install for every user on the machine:
+The installer is self-contained: the release archive is embedded in it, so it
+installs without downloading anything else. Pass `--system` to install for
+every user on the machine:
 
 ```bash
 curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/cquality-1.0.0-install.sh | sudo bash -s -- --system

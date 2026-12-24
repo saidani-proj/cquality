@@ -21,8 +21,7 @@ case no longer exists in `CASES.yaml`.
 
 ## Dependencies
 
-- `bash`, `coreutils` (`timeout`, `mktemp`, `realpath`, `stat`), `tar`, `curl`
-  (only for the piped-installer test; skipped if absent)
+- `bash`, `coreutils` (`timeout`, `mktemp`, `realpath`, `stat`), `tar`
 - `python3` with the `yaml` module (PyYAML): `pip install pyyaml`
 - `gzip` (used by `tar -czf`) and `base64` (used by `dist/build.sh`)
 - **No Maven or Java toolchain is required**: `java` is replaced by a mock in

@@ -4,9 +4,9 @@
 #                                   on all Linux distros)
 #   - cquality-<version>-install.sh : self-contained installer (template
 #                                       plus the archive embedded as base64);
-#                                       also usable piped from the GitHub
-#                                       release, in which case it downloads
-#                                       the archive
+#                                       works from disk or piped from the
+#                                       GitHub release without downloading
+#                                       the archive separately
 #
 # The payload is prepared first by ../src/build.sh. Any previously generated
 # version is removed before rebuilding, so dist/ only ever holds the current
@@ -49,15 +49,19 @@ tar --sort=name --mtime='UTC 2020-01-01' --owner=0 --group=0 --numeric-owner \
     -cf - -C "$tmp" bin commands docker VERSION install.sh uninstall.sh |
     gzip -9n > "$here/$archive"
 
-# Build the self-contained installer: the template (with the version filled
-# in, for the download fallback) followed by the archive encoded in base64,
-# after a marker line that the installer looks for.
+# Build the self-contained installer: the template with the version filled
+# in and the archive encoded in base64 inserted where the installer decodes
+# its embedded here-document.
 installer="$here/cquality-${version}-install.sh"
-{
-    sed "s|@VERSION@|$version|g" "$here/cquality-install.template.sh"
-    printf '\n#__ARCHIVE_BELOW__\n'
-    base64 "$here/$archive"
-} > "$installer"
+base64 "$here/$archive" > "$tmp/$archive.b64"
+awk -v version="$version" -v payload="$tmp/$archive.b64" '
+    $0 == "#__ARCHIVE_BELOW__" {
+        while ((getline line < payload) > 0) print line
+        close(payload)
+        next
+    }
+    { gsub(/@VERSION@/, version); print }
+' "$here/cquality-install.template.sh" > "$installer"
 chmod 755 "$installer"
 
 echo "built $here/$archive"

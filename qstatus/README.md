@@ -24,7 +24,8 @@ The installed command is `qstatus`.
 - A running SonarQube instance (for example the `cquality` container).
 - Standard Unix tools for installation and packaging: `bash`, coreutils
   (`mktemp`, `install`, `realpath`, `stat`), `tar`, `gzip` and `base64`.
-  `curl` or `wget` is only needed when the installer is piped from a URL.
+  `curl` or `wget` is only needed to fetch the installer when it is piped from
+  a URL; the archive is embedded in the installer.
 
 ## Installation
 
@@ -36,9 +37,9 @@ Download and run the installer from the release with a single command:
 curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/qstatus-1.0.0-install.sh | bash
 ```
 
-The installer works both from disk, where it installs the archive embedded in
-the file, and piped through `curl`, where it downloads the matching release
-archive first. Pass `--system` to install for every user on the machine:
+The installer is self-contained: it installs the archive embedded in the file
+both when run from disk and when piped through `curl`. Pass `--system` to
+install for every user on the machine:
 
 ```bash
 curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/qstatus-1.0.0-install.sh | sudo bash -s -- --system

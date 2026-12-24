@@ -134,4 +134,4 @@ cases:
       - name: piped_install
         command: (see body)
         context: the installer is piped to bash, as with curl
-        expect: downloads the release archive from a base URL, installs and --version works
+        expect: uses the embedded archive, installs and --version works
