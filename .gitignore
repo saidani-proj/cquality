@@ -5,11 +5,9 @@
 *.log
 
 # Build artifacts
-*.tar.gz
+main/dist/*.tar.gz
+qstatus/dist/*.tar.gz
 *.jar
-
-# Runtime configuration archives are source fixtures, not build output
-!qstatus/cquality/configs/default/*.tar.gz
 
 #target
 target
