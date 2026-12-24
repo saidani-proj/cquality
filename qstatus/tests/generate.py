@@ -225,8 +225,9 @@ assert_eq "$(basename "$archive")" "qstatus-1.0.0.tar.gz" "archive name"
 installer="${archive%.tar.gz}-install.sh"
 [ -x "$installer" ] || fail "installer should be executable"
 latest_installer="$STAGED_PROJECT/dist/qstatus-install.sh"
-[ -x "$latest_installer" ] || fail "versionless installer should be executable"
-cmp "$installer" "$latest_installer" || fail "versionless installer should match the versioned one"
+[ -L "$latest_installer" ] || fail "versionless installer should be a symlink"
+assert_eq "$(readlink "$latest_installer")" "$(basename "$installer")" "versionless installer target"
+[ -x "$latest_installer" ] || fail "versionless installer should resolve to the versioned installer"
 assert_contains "$out" "built "
 ''',
     "distribution.archive_layout": '''setup_env

@@ -40,7 +40,5 @@ jobs:
           files: |
             main/dist/cquality-*.tar.gz
             main/dist/cquality-*-install.sh
-            main/dist/cquality-install.sh
             qstatus/dist/qstatus-*.tar.gz
             qstatus/dist/qstatus-*-install.sh
-            qstatus/dist/qstatus-install.sh

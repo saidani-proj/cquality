@@ -236,9 +236,8 @@ demand.
 2. Stages `bin/qstatus.sh`, the jar, `install.sh` and `uninstall.sh`.
 3. Creates `qstatus-<version>.tar.gz`.
 4. Builds `qstatus-<version>-install.sh` from the template with the archive
-   encoded in base64 inserted in the installer's here-document, and copies it
-   to the versionless `qstatus-install.sh` alias for stable
-   `releases/latest/download` links.
+   encoded in base64 inserted in the installer's here-document, and creates the
+   versionless `qstatus-install.sh` symlink to it.
 
 The installer decodes the embedded archive both when run from disk and when
 piped through `curl` to bash, so no separate download is needed.

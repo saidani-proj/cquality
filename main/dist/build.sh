@@ -7,8 +7,7 @@
 #                                       works from disk or piped from the
 #                                       GitHub release without downloading
 #                                       the archive separately
-#   - cquality-install.sh : versionless copy of the current installer for
-#                           stable "latest" download links
+#   - cquality-install.sh : symlink to the current versioned installer
 #
 # The payload is prepared first by ../src/build.sh. Any previously generated
 # version is removed before rebuilding, so dist/ only ever holds the current
@@ -67,10 +66,9 @@ awk -v version="$version" -v payload="$tmp/$archive.b64" '
 ' "$here/cquality-install.template.sh" > "$installer"
 chmod 755 "$installer"
 
-# Versionless alias for stable release/latest installation links.
+# Versionless symlink to the current installer.
 latest_installer="$here/cquality-install.sh"
-cp "$installer" "$latest_installer"
-chmod 755 "$latest_installer"
+ln -sf "cquality-${version}-install.sh" "$latest_installer"
 
 echo "built $here/$archive"
 echo "built $installer"
