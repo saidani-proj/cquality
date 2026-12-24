@@ -1,0 +1,43 @@
+<html>
+<head><meta charset="UTF-8">
+<style>
+.qstatus{font-family: arial, helvetica, clean, sans-serif; font-size: 15px;}
+.qstatus-header{background-color: #ECECEC; border: 1px solid #DDD; padding: 4px; margin-bottom: 20px;}
+.qstatus-header-warning{color: #E91313}
+.qstatus-header-issues{}
+.qstatus-issue{border: 1px solid #DDD; margin-top: 10px;}
+.qstatus-issue-summary{background-color: #E4ECF3; padding : 4px;}
+.qstatus-issue-summary-sep{border-left: 2px solid #61c940; height: 13px; display: inline-block; margin-left: 5px; margin-right: 5px;}
+.qstatus-issue-summary-message{}
+.qstatus-issue-summary-type{color: #777;}
+.qstatus-issue-summary-severity{color: #777;}
+.qstatus-issue-summary-file{color: #777;}
+.qstatus-issue-summary-more{cursor: pointer; font-size: 10px;}
+.qstatus-issue-summary-less{cursor: pointer; font-size: 10px;}
+.qstatus-issue-infos{padding: 4px; background-color: #F0E5E4; font-family: sans-serif; font-size: 13px; border: 0px solid #DDD; border-top-width: 1px;}
+.qstatus-issue-infos-content{}
+.qstatus-issue-infos-content-key{font-weight: bold;}
+.qstatus-issue-infos-content-value{}
+.qstatus-issue-preview{background-color: #F4F4F4; font-family: monospace; border-collapse: collapse; border: 0px solid #DDD; border-top-width: 1px; width:100%;}
+.qstatus-issue-line-preview{}
+.qstatus-issue-line-preview-number{padding-left: 5px; padding-right: 5px; width:0px; font-weight: bold;}
+.qstatus-issue-line-preview-content{padding: 2px;}
+.qstatus-issue-line-preview-content-none{}
+.qstatus-issue-line-preview-content-code{background-color: #F6AFAF;}
+</style>
+</head>
+<body class="qstatus">
+<div class="qstatus-header">
+<div class="qstatus-header-warning">This is a basic report, see SonarQube report for more details.</div>
+<div class="qstatus-header-issues">This report shows 1 issues from 1.</div>
+</div>
+<div class="qstatus-issue">
+<div class="qstatus-issue-summary"><span class="qstatus-issue-summary-message">This is an test issue with html property &lt;div "style"="color:red"&gt;HTML&lt;/div&gt;</span><div class="qstatus-issue-summary-sep"></div>
+<span class="qstatus-issue-summary-more" onclick="this.parentNode.querySelector('.qstatus-issue-summary-less').style.display='';this.parentNode.querySelector('.qstatus-issue-summary-more').style.display='none';this.parentNode.parentNode.querySelector('.qstatus-issue-infos').style.display='';">MORE</span><span class="qstatus-issue-summary-less" style="display:none" onclick="this.parentNode.querySelector('.qstatus-issue-summary-more').style.display='';this.parentNode.querySelector('.qstatus-issue-summary-less').style.display='none';this.parentNode.parentNode.querySelector('.qstatus-issue-infos').style.display='none';">LESS</span></div>
+<div class="qstatus-issue-infos" style="display:none">
+<div class="qstatus-issue-infos-content" style="margin-left:0px"><span class="qstatus-issue-infos-content-key">component : </span><span class="qstatus-issue-infos-content-value">test-component</span></div>
+<div class="qstatus-issue-infos-content" style="margin-left:0px"><span class="qstatus-issue-infos-content-key">message : </span><span class="qstatus-issue-infos-content-value">This is an test issue with html property &lt;div "style"="color:red"&gt;HTML&lt;/div&gt;</span></div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+name: QStatus Build & Test
+
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: qstatus
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: qstatus/app/pom.xml
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+
+      - name: Install lint tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+          go install mvdan.cc/sh/v3/cmd/shfmt@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Lint shell scripts
+        run: |
+          shellcheck -x -S warning src/*.sh dist/build.sh
+          shfmt -d -i 4 -ci src dist/build.sh tests
+
+      - name: Build & Test
+        working-directory: qstatus/app
+        run: ./mvnw -B verify
+
+      - name: Test install, uninstall and packaging
+        run: |
+          pip install pyyaml
+          cd tests
+          python3 generate.py
+          ./run_all.sh
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qstatus-test-reports
+          path: |
+            qstatus/app/target/surefire-reports
+            qstatus/app/target/site/jacoco
+          if-no-files-found: ignore

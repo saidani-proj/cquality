@@ -1,0 +1,5 @@
+# Generated build output
+app/target/
+src/*.jar
+dist/*.tar.gz
+dist/*-install.sh

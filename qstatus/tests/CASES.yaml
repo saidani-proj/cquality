@@ -1,0 +1,137 @@
+# Test case tree for qstatus source tooling (`qstatus/src`)
+#
+# Each node can have: name, context, command, expect, children.
+# The tests cover install.sh, uninstall.sh, build.sh, the launcher and the
+# dist packaging — not the Java code in app/ (covered by app/src/test).
+cases:
+  - name: launcher
+    context: qstatus.sh resolves the jar next to itself
+    children:
+      - name: missing_jar
+        command: ./qstatus.sh
+        context: no jar in the directory
+        expect: '"jar not found", code 1'
+      - name: picks_latest
+        command: ./qstatus.sh --version
+        context: two versions of the jar are present
+        expect: runs the jar with the highest version
+      - name: runs_jar
+        command: ./qstatus.sh --version
+        context: jar is next to the launcher
+        expect: 'calls java -jar and prints "1.0.0", code 0'
+
+  - name: install
+    children:
+      - name: default_user
+        command: ./install.sh
+        expect: installs launcher and jar in ~/.local/lib/qstatus/bin, symlink in ~/.local/bin
+      - name: help
+        command: ./install.sh --help
+        expect: '"Usage: ./install.sh", code 0'
+      - name: unknown_option
+        command: ./install.sh --bogus
+        expect: '"unknown option", code 1'
+      - name: system_requires_root
+        command: ./install.sh --system
+        context: non-root user
+        expect: '"requires root", code 1'
+      - name: bin_not_writable
+        command: ./install.sh
+        context: '~/.local/bin is read-only'
+        expect: '"is not writable", code 1, nothing installed'
+      - name: lib_parent_not_writable
+        command: ./install.sh
+        context: '~/.local/lib is read-only'
+        expect: '"is not writable", code 1, nothing installed'
+      - name: replaces_existing
+        command: ./install.sh
+        context: an installation already exists
+        expect: removes the previous installation, reinstalls
+      - name: adds_path_to_rc
+        command: ./install.sh
+        context: '~/.local/bin is not in PATH'
+        expect: adds the bin dir to ~/.bashrc
+      - name: path_already_present
+        command: ./install.sh
+        context: '~/.local/bin is already in PATH'
+        expect: does not touch ~/.bashrc
+      - name: zsh_rc
+        command: ./install.sh
+        context: SHELL is zsh and ~/.zshrc does not exist
+        expect: creates ~/.zshrc with the PATH entry
+
+  - name: uninstall
+    children:
+      - name: default_user
+        command: ./uninstall.sh
+        context: an installation exists
+        expect: removes the commands and ~/.local/lib/qstatus
+      - name: help
+        command: ./uninstall.sh --help
+        expect: '"Usage: ./uninstall.sh", code 0'
+      - name: unknown_option
+        command: ./uninstall.sh --bogus
+        expect: '"unknown option", code 1'
+      - name: system_requires_root
+        command: ./uninstall.sh --system
+        context: non-root user
+        expect: '"requires root", code 1'
+      - name: idempotent
+        command: ./uninstall.sh
+        context: nothing is installed
+        expect: exits 0 and prints the removal message
+      - name: roundtrip
+        command: ./uninstall.sh
+        context: other files exist in ~/.local/bin
+        expect: only qstatus files are removed
+      - name: installed_uninstaller
+        command: qstatus-uninstall
+        context: installed uninstaller is used
+        expect: removes the installation
+
+  - name: installed
+    children:
+      - name: version
+        command: qstatus --version
+        context: after ./install.sh
+        expect: '"1.0.0", code 0, jar resolved from lib/qstatus/bin'
+
+  - name: build
+    context: src/build.sh compiles with Maven and stages the jar in src/
+    children:
+      - name: builds_jar
+        command: ./build.sh
+        expect: jar copied to src/, "built " printed
+      - name: replaces_old_version
+        command: ./build.sh
+        context: an older jar is already staged
+        expect: the old jar is removed, only one jar remains
+      - name: calls_maven
+        command: ./build.sh
+        expect: app/mvnw is called with -DskipTests package
+
+  - name: distribution
+    context: dist/build.sh runs the src build, then packages it
+    children:
+      - name: build_archive
+        command: ./dist/build.sh
+        expect: builds qstatus-1.0.0.tar.gz and the installer
+      - name: archive_layout
+        command: (see body)
+        expect: bin/ contains the launcher and the jar, plus install.sh and uninstall.sh
+      - name: replaces_old_version
+        command: ./dist/build.sh
+        context: an older archive and installer are present
+        expect: the old version is removed, only one version remains
+      - name: extracted_install
+        command: (see body)
+        context: the archive is extracted and install.sh is run
+        expect: installs and qstatus --version works
+      - name: self_contained_install
+        command: (see body)
+        context: the single-file installer is run alone
+        expect: installs and qstatus --version works
+      - name: piped_install
+        command: (see body)
+        context: the installer is piped to bash, as with curl
+        expect: downloads the release archive from a base URL, installs and --version works

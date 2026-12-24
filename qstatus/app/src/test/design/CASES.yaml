@@ -1,0 +1,457 @@
+# Test case tree for qstatus (`qstatus`)
+# Built from the former per-class design notes of this directory.
+# Each node can have: name, context, command, expect, children
+cases:
+  - name: app
+    children:
+      - name: execute
+        children:
+          - name: help
+            children:
+              - name: long
+                command: qstatus --help
+                expect: prints usage, code 0
+              - name: short
+                command: qstatus -h
+                expect: prints usage, code 0
+          - name: version
+            children:
+              - name: long
+                command: qstatus --version
+                expect: prints the version, code 0
+              - name: short
+                command: qstatus -v
+                expect: prints the version, code 0
+          - name: check
+            command: qstatus --check
+            expect: waits for SonarQube to be ready, exit code 0
+          - name: get_count
+            children:
+              - name: zero
+                context: no issues are reported
+                expect: count is 0, exit code 0
+              - name: issues
+                context: issues are reported
+                expect: count equals the number of issues, exit code 1
+          - name: report
+            children:
+              - name: no_issues
+                command: qstatus --report
+                context: no issues are reported
+                expect: no report is written, any previous report is deleted, exit code 0
+              - name: previous_report
+                command: qstatus --report
+                context: no issues are reported and a previous report exists
+                expect: previous report deleted, exit code 0
+              - name: with_issues
+                command: qstatus --report
+                context: issues are reported
+                expect: report generated with the issues
+          - name: exception
+            expect: exception is caught and logged, execution ends cleanly
+          - name: exit_code
+            children:
+              - name: success
+                expect: exit code 0
+              - name: failure
+                children:
+                  - name: on_exception
+                    expect: exit code 2
+                  - name: other
+                    expect: exit code 2
+
+  - name: config_reader
+    children:
+      - name: read
+        children:
+          - name: correct_args
+            children:
+              - name: white_spaces
+                expect: extra white spaces between arguments are ignored
+              - name: help
+                children:
+                  - name: long
+                    command: qstatus --help
+                    expect: help flag is parsed
+                  - name: short
+                    command: qstatus -h
+                    expect: help flag is parsed
+              - name: version
+                children:
+                  - name: long
+                    command: qstatus --version
+                    expect: version flag is parsed
+                  - name: short
+                    command: qstatus -v
+                    expect: version flag is parsed
+              - name: url
+                command: qstatus --url http://localhost:9000
+                expect: URL is parsed
+              - name: count
+                command: qstatus --count 20
+                expect: attempt count is parsed
+              - name: sleep
+                command: qstatus --sleep 5000
+                expect: sleep delay is parsed
+              - name: token
+                command: qstatus --token squ_0123456789
+                expect: authentication token is parsed
+              - name: fail_on
+                command: qstatus --fail-on critical
+                expect: severity threshold is parsed
+              - name: config
+                command: qstatus --config sonar.properties
+                expect: defaults are read from the properties file
+              - name: report
+                children:
+                  - name: long
+                    command: qstatus --report
+                    expect: report flag is parsed
+                  - name: short
+                    command: qstatus -r
+                    expect: report flag is parsed
+              - name: path
+                command: qstatus --path report.html
+                expect: report path is parsed
+              - name: project
+                children:
+                  - name: zero
+                    expect: no project mapping
+                  - name: one
+                    command: qstatus --project:key ./src
+                    expect: one project key/source pair is parsed
+                  - name: two
+                    command: qstatus --project:a ./a --project:b ./b
+                    expect: both project pairs are parsed
+              - name: encoding
+                children:
+                  - name: long
+                    command: qstatus --encoding UTF-8
+                    expect: preview encoding is parsed
+                  - name: short
+                    command: qstatus -e UTF-8
+                    expect: preview encoding is parsed
+              - name: check
+                children:
+                  - name: long
+                    command: qstatus --check
+                    expect: check flag is parsed
+                  - name: short
+                    command: qstatus -c
+                    expect: check flag is parsed
+          - name: incorrect_args
+            children:
+              - name: incoherent
+                expect: clear error, non-zero exit code
+              - name: unknown
+                command: qstatus --bogus
+                expect: unknown option error, non-zero exit code
+              - name: invalid_count
+                command: qstatus --count abc
+                expect: invalid integer rejected with exit code 2
+              - name: invalid_sleep
+                command: qstatus --sleep abc
+                expect: invalid integer rejected with exit code 2
+              - name: invalid_encoding
+                command: qstatus --encoding BOGUS --report
+                expect: unsupported encoding rejected with exit code 2, no report written
+
+  - name: http_client
+    children:
+      - name: constructor
+        children:
+          - name: incorrect_count
+            expect: invalid attempt count rejected
+          - name: incorrect_sleep
+            expect: invalid sleep delay rejected
+      - name: 'on'
+        children:
+          - name: url
+            children:
+              - name: incorrect
+                expect: connection fails with a clear error
+              - name: correct
+                children:
+                  - name: not_responding
+                    expect: retries until the attempt count is exhausted
+                  - name: responding
+                    children:
+                      - name: incorrect_code
+                        expect: HTTP error reported
+                      - name: unauthorized
+                        expect: HTTP 401 stops immediately with an authentication required error
+                      - name: forbidden
+                        expect: HTTP 403 stops immediately with an access denied error
+                      - name: correct_code
+                        children:
+                          - name: default
+                            children:
+                              - name: without_callback
+                                expect: response body returned
+                              - name: with_callback
+                                children:
+                                  - name: exception
+                                    children:
+                                      - name: inner_exception
+                                        expect: callback exception wrapped and propagated
+                                      - name: other
+                                        expect: callback failure propagated
+                                  - name: other
+                                    expect: callback result returned
+                          - name: other
+                            expect: other successful status codes handled
+          - name: count_greater_than_1
+            expect: request retried up to the configured count
+          - name: admin_authorization
+            expect: admin credentials used when provided
+          - name: log
+            children:
+              - name: error
+                expect: errors logged
+              - name: info
+                expect: information logged
+
+  - name: issues_components_collection
+    children:
+      - name: add_component
+        expect: component added
+      - name: count
+        children:
+          - name: zero
+            expect: empty collection count is 0
+          - name: other
+            expect: count equals the number of added components
+      - name: iterator
+        children:
+          - name: zero
+            expect: no iteration on an empty collection
+          - name: one
+            expect: one component iterated
+          - name: other
+            expect: all components iterated
+
+  - name: issues_finder
+    children:
+      - name: count
+        children:
+          - name: exception
+            expect: error logged and propagated
+          - name: other
+            children:
+              - name: log
+                expect: count logged
+              - name: other
+                expect: count returned
+      - name: find
+        children:
+          - name: exception
+            expect: error logged and propagated
+          - name: other
+            children:
+              - name: out_of_limit
+                expect: pagination stops at the configured limit
+              - name: log
+                expect: findings logged
+              - name: bad_response
+                expect: malformed response rejected
+              - name: issues
+                expect: issues collected
+              - name: components
+                expect: components collected
+      - name: wait
+        children:
+          - name: exception
+            children:
+              - name: unauthorized
+                expect: HTTP 401 stops immediately and reports authentication required
+              - name: forbidden
+                expect: HTTP 403 stops immediately and reports access denied
+              - name: failing
+                expect: failing analysis retried
+              - name: pending
+                expect: pending analysis retried
+              - name: other
+                expect: other analysis failures propagated
+          - name: log
+            children:
+              - name: failed
+                children:
+                  - name: retry
+                    expect: retry logged
+                  - name: other
+                    expect: failure logged
+              - name: succeed
+                expect: success logged
+
+  - name: issues_collection
+    children:
+      - name: total
+        expect: total issues count returned
+      - name: add_issue
+        expect: issue added
+      - name: count
+        children:
+          - name: zero
+            expect: empty collection count is 0
+          - name: other
+            expect: count equals the number of added issues
+      - name: iterator
+        children:
+          - name: zero
+            expect: no iteration on an empty collection
+          - name: one
+            expect: one issue iterated
+          - name: other
+            expect: all issues iterated
+
+  - name: log_system_logger
+    children:
+      - name: info
+        expect: message written to standard output
+      - name: err
+        expect: message written to standard error
+
+  - name: report_file_preview
+    children:
+      - name: get_preview
+        children:
+          - name: one_line
+            children:
+              - name: at_start
+                expect: single line at the start of the file
+              - name: at_end
+                expect: single line at the end of the file
+              - name: other
+                expect: single line in the middle of the file
+          - name: two_lines
+            children:
+              - name: second_line_one_char
+                expect: second line reduced to one character
+              - name: other
+                expect: both lines returned
+          - name: file_with_four_lines
+            expect: requested range extracted from a four-line file
+          - name: surrounded_lines
+            children:
+              - name: two
+                expect: exactly two surrounding lines
+              - name: other
+                expect: surrounding lines limited to the requested count
+          - name: wrong_range
+            expect: invalid range rejected
+          - name: line_separator
+            children:
+              - name: linux
+                expect: LF separators handled
+              - name: macos
+                expect: CR separators handled
+              - name: windows
+                expect: CRLF separators handled
+
+  - name: report_html
+    children:
+      - name: write
+        children:
+          - name: log
+            expect: log section written
+          - name: total
+            expect: total issues written
+          - name: issues
+            children:
+              - name: zero
+                expect: empty issue list rendered
+              - name: one
+                children:
+                  - name: message
+                    children:
+                      - name: contains_html_tag
+                        expect: HTML tags escaped
+                      - name: contains_html_property
+                        expect: HTML properties escaped
+                      - name: other
+                        expect: plain message rendered
+                  - name: type
+                    children:
+                      - name: 'null'
+                        expect: missing type rendered safely
+                      - name: other
+                        expect: issue type rendered
+                  - name: severity
+                    expect: issue severity rendered
+                  - name: file
+                    children:
+                      - name: with_severity
+                        expect: severity shown next to the file
+                      - name: other
+                        expect: file rendered without severity
+                  - name: preview
+                    children:
+                      - name: empty_file
+                        expect: empty preview rendered
+                      - name: one_line
+                        children:
+                          - name: at_start
+                            expect: one-line preview at the start
+                          - name: at_end
+                            expect: one-line preview at the end
+                          - name: other
+                            children:
+                              - name: white
+                                children:
+                                  - name: space
+                                    expect: spaces preserved
+                                  - name: tab
+                                    expect: tabs expanded
+                              - name: other
+                                children:
+                                  - name: unicode_encoding
+                                    expect: UTF-8 content decoded
+                                  - name: windows_1252_encoding
+                                    expect: Windows-1252 content decoded
+                                  - name: out_of_preview
+                                    children:
+                                      - name: linux
+                                        expect: LF line endings handled
+                                      - name: other
+                                        expect: other line endings handled
+                                  - name: other
+                                    children:
+                                      - name: empty_line
+                                        expect: empty lines preserved
+                                      - name: other
+                                        expect: remaining preview content rendered
+                      - name: two_lines
+                        children:
+                          - name: linux
+                            expect: LF separators handled
+                          - name: macos
+                            expect: CR separators handled
+                          - name: windows
+                            expect: CRLF separators handled
+                      - name: three_lines
+                        expect: three-line preview rendered
+                      - name: component
+                        children:
+                          - name: unspecified
+                            expect: missing component rendered safely
+                          - name: not_found
+                            expect: unknown component rendered safely
+                      - name: project
+                        children:
+                          - name: unspecified
+                            expect: missing project rendered safely
+                          - name: not_found
+                            expect: unknown project rendered safely
+                          - name: other
+                            children:
+                              - name: file_not_found
+                                expect: missing source file reported in preview
+                              - name: content_changed
+                                expect: changed source content handled
+              - name: two
+                expect: two issues rendered
+
+  - name: util_exception_util
+    children:
+      - name: get_default_message
+        expect: default message returned for an exception without message

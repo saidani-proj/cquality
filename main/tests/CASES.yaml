@@ -1,0 +1,419 @@
+# Test case tree for cquality (`main`)
+# Each node can have: name, context, command, expect, children
+cases:
+  - name: help_output
+    children:
+      - name: no_argument
+        command: cquality
+        expect: 'says "Command must be specified", prints usage, code 1'
+      - name: help
+        command: cquality help
+        expect: prints usage, code 0
+      - name: flag_h
+        command: cquality -h
+        expect: prints usage, code 0
+      - name: flag_help
+        command: cquality --help
+        expect: prints usage, code 0
+
+  - name: version
+    children:
+      - name: command
+        command: cquality version
+        expect: '"1.0.0", code 0'
+      - name: flag_long
+        command: cquality --version
+        expect: '"1.0.0", code 0'
+      - name: flag_short
+        command: cquality -v
+        expect: '"1.0.0", code 0'
+
+  - name: unknown_command
+    command: cquality foobar
+    expect: '"Unknown command ''foobar''", lists accepted commands, prints usage, code 1'
+
+  - name: command_help
+    children:
+      - name: new
+        command: cquality new --help
+        expect: '"Usage : cquality new", code 0'
+      - name: factory
+        command: cquality factory --help
+        expect: '"Usage : cquality factory", code 0'
+      - name: config
+        command: cquality config --help
+        expect: '"Usage : cquality config save", code 0'
+      - name: start
+        command: cquality start --help
+        expect: '"Usage : cquality start", code 0'
+      - name: stop
+        command: cquality stop --help
+        expect: '"Usage : cquality stop", code 0'
+      - name: restart
+        command: cquality restart --help
+        expect: '"Usage : cquality restart", code 0'
+      - name: status
+        command: cquality status --help
+        expect: '"Usage : cquality status", code 0'
+      - name: logs
+        command: cquality logs --help
+        expect: '"Usage : cquality logs", code 0'
+
+  - name: new
+    children:
+      - name: missing_root
+        command: cquality new
+        expect: '"ROOT_CONFIG must be specified", code 1'
+      - name: default
+        command: cquality new ROOT_CONFIG --force
+        expect: creates cquality with the default image and port, copies default conf/extensions/data and run.tar.gz into the container, starts it
+      - name: named
+        command: cquality new ROOT_CONFIG hotspot --force
+        expect: copies the hotspot configuration instead of default
+      - name: named_port_limit
+        command: cquality new ROOT_CONFIG hotspot --port 9100 --limit 850m
+        expect: named configuration with custom port and memory limit
+      - name: image_option
+        command: cquality new ROOT_CONFIG --image sonarqube:7.9-community
+        expect: uses the requested SonarQube image through --image
+      - name: option_equals
+        command: cquality new ROOT_CONFIG --image=sonarqube:7.9-community --port=9100 --limit=850m
+        expect: accepts --option=value forms
+      - name: port
+        command: cquality new ROOT_CONFIG --port 9100
+        expect: '-p 9100:9000 present'
+      - name: limit
+        command: cquality new ROOT_CONFIG --limit 850m
+        expect: '-m 850m present'
+      - name: debug
+        command: cquality new ROOT_CONFIG --debug
+        expect: starts the container attached with -ai
+      - name: no_force_aborts
+        context: a cquality container already exists and --force is absent
+        expect: aborts with a --force hint, non-zero code, container untouched
+      - name: verbose
+        command: cquality new ROOT_CONFIG --force --verbose
+        expect: prints verbose steps
+      - name: invalid_port
+        command: cquality new ROOT_CONFIG --port abc
+        expect: '"invalid port ''abc''", code 1'
+      - name: invalid_name
+        command: cquality new ROOT_CONFIG ../escape
+        expect: '"invalid CONFIG_NAME", code 1'
+      - name: unknown_option
+        command: cquality new ROOT_CONFIG --bogus
+        expect: '"unknown option ''--bogus''", code 1'
+      - name: missing_option_value
+        command: cquality new ROOT_CONFIG --port
+        expect: '"option ''--port'' requires a value", code 1'
+      - name: replaces_existing
+        context: a cquality container already exists
+        expect: stops, removes then creates the container in that order
+      - name: missing_image
+        context: ROOT_CONFIG/CONFIG_NAME archives are missing
+        expect: validation fails before creating the container, non-zero code
+      - name: missing_image_no_verify
+        context: ROOT_CONFIG/CONFIG_NAME archives are missing and --no-verify is used
+        expect: container is created, the copy fails, cleanup removes the container
+      - name: docker_missing
+        context: docker not installed
+        expect: error propagated, non-zero code
+
+  - name: factory
+    children:
+      - name: default
+        command: cquality factory
+        expect: docker run --name cquality -d -p 9000:9000 sonarqube
+      - name: port_limit
+        command: cquality factory --port 9100 --limit 850m
+        expect: '-p 9100:9000 and -m 850m present'
+      - name: image_option
+        command: cquality factory --image sonarqube:7.9-community
+        expect: uses the requested SonarQube image through --image
+      - name: option_equals
+        command: cquality factory --image=sonarqube:7.9-community --port=9100
+        expect: accepts --option=value forms
+      - name: debug
+        command: cquality factory --debug
+        expect: runs attached without -d
+      - name: no_force_aborts
+        context: a cquality container already exists and --force is absent
+        expect: aborts with a --force hint, non-zero code, container untouched
+      - name: invalid_port
+        command: cquality factory --port 70000
+        expect: '"invalid port ''70000''", code 1'
+      - name: unknown_option
+        command: cquality factory --bogus
+        expect: '"unknown option ''--bogus''", code 1'
+      - name: replaces_existing
+        context: a cquality container already exists
+        expect: stops and removes it before docker run
+      - name: docker_missing
+        context: docker not installed
+        expect: error propagated, non-zero code
+
+  - name: container_name
+    children:
+      - name: new_named
+        context: --name is passed after the command
+        expect: creates and starts the named container with copied configs
+      - name: factory_named
+        context: -n is passed before the command
+        expect: creates the named container through docker run
+      - name: equals
+        command: cquality factory --name=demo
+        expect: accepts --name=NAME
+      - name: short_equals
+        command: cquality factory -n=demo
+        expect: accepts -n=NAME
+      - name: lifecycle
+        context: a named container exists
+        expect: start, stop, restart, status and logs use the named container
+      - name: config
+        context: the named container exists
+        expect: config save uses the named container
+      - name: env_var
+        context: CQUALITY_CONTAINER=demo is exported
+        expect: commands use the environment container name
+      - name: replaces_named
+        context: a container with the requested name exists
+        expect: replacement validation targets the named container
+      - name: invalid_name
+        command: cquality factory --name ../escape
+        expect: '"invalid container name", code 1'
+      - name: missing_value
+        command: cquality factory --name
+        expect: '"option ''--name'' requires a value", code 1'
+      - name: missing_short_value
+        command: cquality factory -n
+        expect: '"option ''-n'' requires a value", code 1'
+      - name: uninstall_removes_named
+        context: a named container exists and the uninstaller runs without --keep-data
+        expect: removes the named container
+
+  - name: start
+    children:
+      - name: default
+        command: cquality start
+        expect: docker start cquality, container running
+      - name: debug
+        command: cquality start --debug
+        expect: docker start -ai cquality
+      - name: missing
+        context: no container exists
+        expect: docker error, non-zero code
+
+  - name: stop
+    children:
+      - name: default
+        command: cquality stop
+        expect: docker stop cquality, container stopped
+      - name: missing
+        context: no container exists
+        expect: docker error, non-zero code
+
+  - name: restart
+    children:
+      - name: default
+        command: cquality restart
+        expect: docker restart cquality, container running
+      - name: missing
+        context: no container exists
+        expect: docker error, non-zero code
+
+  - name: status
+    children:
+      - name: running
+        command: cquality status
+        expect: '"cquality: running", code 0'
+      - name: missing
+        context: no container exists
+        expect: '"cquality: not found", code 1'
+
+  - name: logs
+    children:
+      - name: default
+        command: cquality logs
+        expect: prints SonarQube logs
+      - name: follow
+        command: cquality logs -f
+        expect: follows SonarQube logs
+      - name: missing
+        context: no container exists
+        expect: docker error, non-zero code
+
+  - name: config_save
+    children:
+      - name: default
+        command: cquality config save ROOT_CONFIG
+        expect: archives the container configuration into ROOT_CONFIG/default
+      - name: create_root
+        context: ROOT_CONFIG does not exist
+        command: cquality config save ROOT_CONFIG
+        expect: creates ROOT_CONFIG and archives the configuration into ROOT_CONFIG/default
+      - name: restricted_permissions
+        context: Container files have restrictive modes/ownership when streamed
+        command: cquality config save ROOT_CONFIG
+        expect: archives extracted with readable permissions and no permission denied error
+      - name: excludes_regenerable_data
+        context: Container data contains data/web and data/es9 runtime directories
+        command: cquality config save ROOT_CONFIG
+        expect: data archive keeps the database and excludes data/web and data/es9
+      - name: missing_root
+        command: cquality config save
+        expect: '"ROOT_CONFIG must be specified", code 1'
+
+  - name: config_load
+    children:
+      - name: default
+        command: cquality config load ROOT_CONFIG
+        expect: copies ROOT_CONFIG/default archives into the container
+      - name: missing_image
+        context: ROOT_CONFIG/default archives are missing
+        expect: missing archive error, non-zero code
+
+  - name: config_list
+    children:
+      - name: default
+        command: cquality config list ROOT_CONFIG
+        expect: lists default and hotspot
+      - name: empty
+        command: cquality config list ROOT_CONFIG
+        expect: '"no configurations found"'
+
+  - name: config_remove
+    children:
+      - name: default
+        command: cquality config remove ROOT_CONFIG default --force
+        expect: removes ROOT_CONFIG/default
+      - name: missing
+        command: cquality config remove ROOT_CONFIG missing --force
+        expect: '"CONFIG_NAME ''missing'' not found", non-zero code'
+      - name: no_force_aborts
+        context: non-interactive shell and no --force
+        command: cquality config remove ROOT_CONFIG default
+        expect: refuses to remove without --force, directory preserved
+      - name: unknown_action
+        command: cquality config bogus ROOT_CONFIG
+        expect: '"Unknown config command ''bogus''", code 1'
+
+  - name: install_uninstall
+    children:
+      - name: install_default_user
+        command: ./install.sh
+        expect: command symlink in ~/.local/bin, files in ~/.local/lib/cquality, executable modes
+      - name: install_help
+        command: ./install.sh --help
+        expect: '"Usage: ./install.sh", code 0'
+      - name: install_unknown_option
+        command: ./install.sh --bogus
+        expect: '"error: unknown option", code 1'
+      - name: install_docker_missing
+        context: docker missing from PATH
+        command: ./install.sh
+        expect: warning "docker not found" but install still succeeds
+      - name: install_bin_not_writable
+        context: bin_dir not writable
+        command: ./install.sh
+        expect: clear error message, code 1
+      - name: install_lib_parent_not_writable
+        context: parent of lib_dir not writable
+        command: ./install.sh
+        expect: clear error message, code 1
+      - name: install_system_requires_root
+        context: non-root user
+        command: ./install.sh --system
+        expect: '"requires root", code 1'
+      - name: install_replaces_existing
+        context: an installation already exists
+        command: ./install.sh
+        expect: announces replacement, removes old files, installs again
+      - name: install_adds_path_to_rc
+        context: bin_dir not in PATH and ~/.bashrc exists
+        command: ./install.sh
+        expect: PATH line added to ~/.bashrc
+      - name: install_path_already_present
+        context: bin_dir already in PATH
+        command: ./install.sh
+        expect: no PATH warning, no rc change
+      - name: install_zsh_rc
+        context: SHELL is zsh and ~/.zshrc is missing
+        command: ./install.sh
+        expect: ~/.zshrc created with the PATH line
+      - name: uninstall_default_user
+        command: ./uninstall.sh --force
+        expect: removes the command, the uninstaller, ~/.local/lib/cquality and the container
+      - name: uninstall_help
+        command: ./uninstall.sh --help
+        expect: '"Usage: ./uninstall.sh", code 0'
+      - name: uninstall_unknown_option
+        command: ./uninstall.sh --bogus
+        expect: '"error: unknown option", code 1'
+      - name: uninstall_system_requires_root
+        context: non-root user
+        command: ./uninstall.sh --system
+        expect: '"requires root", code 1'
+      - name: uninstall_idempotent
+        context: nothing is installed
+        command: ./uninstall.sh --force
+        expect: '"removed cquality from", code 0'
+      - name: uninstall_dry_run
+        context: an installation exists
+        command: ./uninstall.sh --dry-run
+        expect: prints would remove, leaves the installation in place
+      - name: uninstall_no_force_aborts
+        context: non-interactive shell and no --force
+        command: ./uninstall.sh
+        expect: refuses to remove without --force, installation and container preserved
+      - name: uninstall_removes_container
+        context: an installation and a container exist
+        command: ./uninstall.sh --force
+        expect: removes the installation and the container
+      - name: uninstall_keep_data
+        context: an installation and a container exist
+        command: ./uninstall.sh --keep-data --force
+        expect: removes the installation and keeps the container
+      - name: roundtrip
+        expect: install then uninstall leaves no trace, unrelated files preserved
+      - name: installed_version
+        expect: installed copy of cquality runs --version
+      - name: installed_factory
+        expect: installed copy resolves commands/ and drives docker
+      - name: installed_new
+        expect: installed copy resolves docker/run.tar.gz and starts the container
+      - name: installed_uninstaller
+        expect: installed cquality-uninstall removes the installation
+
+  - name: runtime
+    children:
+      - name: missing_archive
+        context: conf.tar.gz is missing
+        expect: refuses to run and keeps the existing conf directory
+      - name: replaces_hidden_files
+        context: archives are valid
+        expect: replaces the target directories and removes hidden files
+      - name: read_only_image
+        context: the image directory and conf are read-only and bin/run.sh is absent
+        expect: restores the archives and delegates to docker/entrypoint.sh
+      - name: flat_archive
+        context: archives store files at their root instead of a top-level directory
+        expect: files are copied into the target directories without nesting
+
+  - name: distribution
+    children:
+      - name: build_archive
+        command: ./dist/build.sh
+        expect: builds cquality-1.0.0.tar.gz
+      - name: archive_layout
+        expect: archive contains bin/ (including the uninstaller payload), commands/, docker/, VERSION, install.sh and uninstall.sh with executable bits
+      - name: reproducible_archive
+        expect: two consecutive builds produce the same archive checksum
+      - name: checksums
+        expect: SHA256SUMS is generated and verifies the archive and installer
+      - name: extracted_install
+        expect: archive extracts to a tree whose install.sh installs a working cquality
+      - name: self_contained_install
+        command: ./dist/cquality-1.0.0-install.sh
+        expect: builds a single-file installer that installs cquality without an archive next to it
+      - name: piped_install
+        expect: the installer piped to bash downloads the release archive and installs cquality

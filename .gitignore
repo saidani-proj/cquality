@@ -1,0 +1,13 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+#target
+target
+
+# Generated release artifacts
+main/dist/cquality-*.tar.gz
+main/dist/cquality-*-install.sh
+main/dist/SHA256SUMS
