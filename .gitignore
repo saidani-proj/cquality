@@ -7,8 +7,6 @@
 # Build artifacts
 *.tar.gz
 *.jar
-main/dist/*-install.sh
-qstatus/dist/*-install.sh
 
 # Runtime configuration archives are source fixtures, not build output
 !qstatus/cquality/configs/default/*.tar.gz
