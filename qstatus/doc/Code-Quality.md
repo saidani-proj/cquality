@@ -30,8 +30,8 @@ there are issues at or above the configured `--fail-on` severity, the tool exits
 workflow job fails and the HTML report (generated with `-r`) is attached as an artifact. If the
 check cannot complete, the tool exits `2` and the job fails as an infrastructure error:
 
-![Artifact](code-quality/artifact.png)
+![Artifact](assets/artifact.png)
 
 This artifact can be downloaded (for later analysis):
 
-![Download artifact](code-quality/download-artifact.png)
+![Download artifact](assets/download-artifact.png)

@@ -23,7 +23,7 @@ qstatus
 `qstatus` first waits until the *SonarQube* analysis queue is idle, then asks
 *SonarQube* how many unresolved issues match the severity threshold:
 
-![Run without arguments](user-manual/run-without-args.png)
+![Run without arguments](assets/run-without-args.png)
 
 Every line beginning with `[INFO]` goes to standard output; errors go to
 standard error. The result is reported through the exit code:
@@ -186,20 +186,20 @@ is the project key shown by *SonarQube*. To find it:
 1. Browse your *SonarQube* instance.
 2. Click on your project.
 
-   ![Project root access](user-manual/project-root.png)
+   ![Project root access](assets/project-root.png)
 
 3. Open **Project information**.
 
-   ![Project information](user-manual/about-project.png)
+   ![Project information](assets/about-project.png)
 
 4. The project key is displayed in the **Project Key** field; use the copy
    button to copy it.
 
-   ![Project key](user-manual/project-key.png)
+   ![Project key](assets/project-key.png)
 
 An example report:
 
-![Report example](user-manual/report-example.png)
+![Report example](assets/report-example.png)
 
 Provide a `--project:KEY` entry for every project referenced by issues that
 have a source location; otherwise `qstatus` cannot resolve the preview path and

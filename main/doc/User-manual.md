@@ -53,11 +53,11 @@ If Docker requires **root** privileges, follow the steps in the
 Once the application has started (this can take some time), log in as
 administrator with the default username `admin` and password `admin`.
 
-![Login](user-manual/login.png)
+![Login](assets/login.png)
 
 You can now define your custom rules in the **Quality Profiles** section.
 
-![Quality profiles](user-manual/profiles.png)
+![Quality profiles](assets/profiles.png)
 
 When your configuration (rules, default profile, and so on) is ready and
 tested, stop the running *SonarQube* container:
@@ -80,7 +80,7 @@ creates `ROOT_CONFIG` if it does not exist. When no `CONFIG_NAME` is given,
 cquality uses `default`. If the command succeeds, the directory
 `ROOT_CONFIG/default` contains three files:
 
-![Configuration files](user-manual/configuration.png)
+![Configuration files](assets/configuration.png)
 
 The saved `data.tar.gz` keeps the SonarQube database but excludes the
 regenerable runtime directories `data/web` (deployed plugins and web assets)
@@ -111,7 +111,7 @@ cquality new ROOT_CONFIG --debug
 
 You should see *SonarQube* logs similar to the following:
 
-![SonarQube logs](user-manual/log.png)
+![SonarQube logs](assets/log.png)
 
 You can stop the container at any time with `Ctrl` + `C`.
 
@@ -127,7 +127,7 @@ those rules.
 Use named configurations to keep both profiles side by side. Start from the
 default or factory configuration, reset the rules, and add the hotspot rules:
 
-![Hotspots rules](user-manual/hotspot-rules.png)
+![Hotspots rules](assets/hotspot-rules.png)
 
 Stop the *SonarQube* container with `cquality stop`, then save the new
 configuration under a name of your choice:
