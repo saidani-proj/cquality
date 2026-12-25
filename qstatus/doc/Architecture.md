@@ -218,7 +218,7 @@ and logs each attempt.
 
 The version lives in `app/pom.xml`; the application reads it from the filtered
 `version.properties` resource, so the help/version output and the release stay
-in sync. The POM declares `sonar-maven-plugin` 3.9.1.2184 so `sonar:sonar` resolves the
+in sync. The POM declares `sonar-maven-plugin` 5.9.0.7382 so `sonar:sonar` resolves the
 `sonar` prefix directly; the quality workflow invokes it through the Maven
 Wrapper. The project compiles to Java 21 bytecode (`maven.compiler.release=21`);
 local verification uses Temurin OpenJDK 21.0.13.1 with Maven Wrapper 3.3.4
@@ -238,7 +238,7 @@ demand.
 4. Builds `qstatus-<version>-install.sh` from the template with the archive
    encoded in base64 inserted in the installer's here-document, and creates the
    versionless `qstatus-install.sh` symlink to it, published for the stable
-   `releases/download/v1.0.0/qstatus-install.sh` link.
+   `releases/latest/download/qstatus-install.sh` link.
 
 The installer decodes the embedded archive both when run from disk and when
 piped through `curl` to bash, so no separate download is needed.

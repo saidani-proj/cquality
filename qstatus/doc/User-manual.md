@@ -269,7 +269,7 @@ cquality new ./configs my-config
 qstatus --check --count 60
 
 # 3. Run the analysis (Maven example)
-mvn verify sonar:sonar
+mvn verify sonar:sonar -Dsonar.host.url=http://localhost:9000
 
 # 4. Gate the result and generate the report directory in advance
 mkdir -p build
@@ -277,9 +277,11 @@ qstatus --fail-on major --report --path build/sonarqube-issues.html --project:my
 ```
 
 The Sonar Maven plugin is declared in `qstatus/app/pom.xml` (version
-`3.9.1.2184`), so the short `sonar:sonar` goal works without spelling out the
-full group and artifact coordinates. The workflow uses the same plugin through
-the Maven Wrapper (`./mvnw`).
+`5.9.0.7382`), so the short `sonar:sonar` goal works without spelling out the
+full group and artifact coordinates. The plugin defaults to SonarQube Cloud,
+so `-Dsonar.host.url=http://localhost:9000` is required to target a local
+SonarQube instance; use the same URL as `qstatus --url`. The workflow uses the
+same plugin through the Maven Wrapper (`./mvnw`).
 
 If step 4 exits `1`, the job fails because issues were found and
 `build/sonarqube-issues.html` can be uploaded as an artifact. If it exits `2`,

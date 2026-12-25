@@ -34,7 +34,7 @@ The installed command is `qstatus`.
 Download and run the installer from the release with a single command:
 
 ```bash
-curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/qstatus-install.sh | bash
+curl -fsSL https://github.com/saidani-proj/cquality/releases/latest/download/qstatus-install.sh | bash
 ```
 
 The installer is self-contained: it installs the archive embedded in the file
@@ -42,7 +42,7 @@ both when run from disk and when piped through `curl`. Pass `--system` to
 install for every user on the machine:
 
 ```bash
-curl -fsSL https://github.com/saidani-proj/cquality/releases/download/v1.0.0/qstatus-install.sh | sudo bash -s -- --system
+curl -fsSL https://github.com/saidani-proj/cquality/releases/latest/download/qstatus-install.sh | sudo bash -s -- --system
 ```
 
 ### Uninstall
@@ -127,7 +127,7 @@ both:
 | Token | Prefix | Used by | Purpose |
 | ----- | ------ | ------- | ------- |
 | **User token** | `squ_` | `qstatus --token` (or `$SONAR_TOKEN`) | Authenticates the issue-search API calls. It inherits the permissions of the user who created it, so the account must be allowed to browse the analyzed project. |
-| **Analysis token** | `sqa_` (global) or `sqp_` (project) | `./mvnw sonar:sonar -Dsonar.token=...` | Authorizes the scanner to publish analysis results. A global analysis token works for every project; a project analysis token is restricted to a single project key. |
+| **Analysis token** | `sqa_` (global) or `sqp_` (project) | `./mvnw sonar:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=...` | Authorizes the scanner to publish analysis results. A global analysis token works for every project; a project analysis token is restricted to a single project key. |
 
 The user token is only needed to **read** issues, while the analysis token is
 only needed to **publish** an analysis. Keep them out of the repository: pass
@@ -160,13 +160,16 @@ cd app
 ./mvnw verify        # compile, test and check coverage
 ```
 
-The POM declares `sonar-maven-plugin` `3.9.1.2184`, so once a SonarQube
+The POM declares `sonar-maven-plugin` `5.9.0.7382`, so once a SonarQube
 instance is running the analysis can be started with:
 
 ```bash
 cd app
-./mvnw -B jacoco:prepare-agent test sonar:sonar
+./mvnw -B jacoco:prepare-agent test sonar:sonar -Dsonar.host.url=http://localhost:9000
 ```
+
+The plugin defaults to SonarQube Cloud, so `-Dsonar.host.url` is required to
+target a local SonarQube instance. Use the same URL as `qstatus --url`.
 
 ### Quality profile rules
 

@@ -12,6 +12,8 @@ jobs:
   code-quality:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      SONAR_URL: http://localhost:9000
 
     steps:
       - name: Checkout
@@ -43,7 +45,7 @@ jobs:
       - name: Wait for SonarQube
         run: |
           for attempt in $(seq 1 60); do
-            status="$(curl -fsS --max-time 5 http://localhost:9000/api/system/status 2>/dev/null || true)"
+            status="$(curl -fsS --max-time 5 "${SONAR_URL}/api/system/status" 2>/dev/null || true)"
             if printf '%s' "$status" | grep -q '"status":"UP"'; then
               echo "SonarQube is UP"
               break
@@ -54,14 +56,14 @@ jobs:
             fi
             sleep 5
           done
-          qstatus --check --count 60 --sleep 10000 --token squ_35868a6b6f9de9b07c7b2659881ca1a94434a119
+          qstatus --check --count 60 --sleep 10000 --url "$SONAR_URL" --token squ_35868a6b6f9de9b07c7b2659881ca1a94434a119
 
       - name: Build, Test & Analyze
         working-directory: qstatus/app
-        run: ./mvnw -B jacoco:prepare-agent test sonar:sonar -Dsonar.token=sqa_f1a4114373ce5ca162cd0f6adabbb8a78efe0269
+        run: ./mvnw -B jacoco:prepare-agent test sonar:sonar -Dsonar.host.url="$SONAR_URL" -Dsonar.token=sqa_f1a4114373ce5ca162cd0f6adabbb8a78efe0269
 
       - name: Check issues
-        run: qstatus -r --path ./sonarqube-issues.html --project:org.qstatus:qstatus ./qstatus/app --token squ_35868a6b6f9de9b07c7b2659881ca1a94434a119
+        run: qstatus -r --path ./sonarqube-issues.html --url "$SONAR_URL" --project:org.qstatus:qstatus ./qstatus/app --token squ_35868a6b6f9de9b07c7b2659881ca1a94434a119
 
       - name: Upload report
         if: failure()

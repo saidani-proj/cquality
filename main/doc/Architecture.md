@@ -181,7 +181,7 @@ installer all read it.
   tar metadata and `gzip -9n` so builds are reproducible. It also creates the
   self-contained versioned installer and a versionless `cquality-install.sh`
   symlink to it, published for the stable
-  `releases/download/v1.0.0/cquality-install.sh` link.
+  `releases/latest/download/cquality-install.sh` link.
 - The installer decodes the archive embedded in its here-document, both when
   run from disk and when piped through `curl` to bash.
 

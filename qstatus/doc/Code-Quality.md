@@ -13,7 +13,8 @@ The workflow runs 11 steps in
 8. **Wait for SonarQube** — wait for `/api/system/status` to report `UP`, then
    wait for the analysis queue with `qstatus --check --count 60 --sleep 10000`.
 9. **Build, Test & Analyze** — run
-   `./mvnw -B jacoco:prepare-agent test sonar:sonar` in `qstatus/app`.
+   `./mvnw -B jacoco:prepare-agent test sonar:sonar -Dsonar.host.url="$SONAR_URL"`
+   in `qstatus/app` (the workflow sets `SONAR_URL` to `http://localhost:9000`).
 10. **Check issues** — run `qstatus -r --path ./sonarqube-issues.html` with
     the project source mapping.
 11. **Upload report** — upload `sonarqube-issues.html` as the `sonarqube-issues`

@@ -17,6 +17,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Check tag matches project versions
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          main_version="$(tr -d '[:space:]' < main/src/VERSION)"
+          qstatus_version="$(sed -n 's:.*<version>\([0-9][0-9.]*\)</version>.*:\1:p' qstatus/app/pom.xml | head -1)"
+          if [ "$tag" != "$main_version" ]; then
+            echo "tag $GITHUB_REF_NAME does not match main/src/VERSION ($main_version)" >&2
+            exit 1
+          fi
+          if [ "$tag" != "$qstatus_version" ]; then
+            echo "tag $GITHUB_REF_NAME does not match qstatus/app/pom.xml version ($qstatus_version)" >&2
+            exit 1
+          fi
+
       - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
@@ -24,6 +38,12 @@ jobs:
           java-version: '21'
           cache: maven
           cache-dependency-path: qstatus/app/pom.xml
+
+      - name: Install Python test dependency
+        run: pip install pyyaml
+
+      - name: Run tests
+        run: make test
 
       - name: Build main distribution
         working-directory: main
@@ -37,10 +57,9 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: |
-            main/dist/cquality-*.tar.gz
             main/dist/cquality-*-install.sh
             main/dist/cquality-install.sh
-            qstatus/dist/qstatus-*.tar.gz
             qstatus/dist/qstatus-*-install.sh
             qstatus/dist/qstatus-install.sh
