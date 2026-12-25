@@ -54,7 +54,8 @@ Remove the installed command with `cquality-uninstall`, or
 `--dry-run` to preview the removal. Interactive runs ask for confirmation;
 non-interactive callers must pass `--force`/`--yes`. By default the uninstaller
 removes the installed files and the `cquality` container (Docker images are
-kept); add `--keep-data` to keep the container.
+kept); add `--keep-data` to keep the container, or `--id ID` to target the
+`cquality-ID` container.
 
 ## Usage
 
@@ -77,12 +78,13 @@ cquality COMMAND [OPTIONS]
 | `restart`               | Restart the container                                                |
 | `status`                | Show the container status                                            |
 | `logs [-f]`             | Show SonarQube logs (`-f` to follow)                                 |
+| `list`                  | List available cquality containers                                   |
 
 ### Options
 
 | Option         | Description                                              |
 | -------------- | -------------------------------------------------------- |
-| `-n, --name [N]` | Container name (default: `cquality`)                  |
+| `--id [ID]` | Container id; the container is named `cquality-ID` (default: `cquality`) |
 | `--image [N]`  | SonarQube image name (default: `sonarqube`)              |
 | `--port [P]`   | Exposed port (default: `9000`)                           |
 | `--limit [L]`  | Memory limit, for example `800m` (default: no limit)     |
@@ -93,10 +95,10 @@ cquality COMMAND [OPTIONS]
 | `--help`, `-h` | Print this help and quit                                 |
 | `--version`, `-v` | Print the current version and quit                    |
 
-`-n` / `--name` can be placed before or after the command. The same name can
-be passed to `new`, `factory`, `config`, `start`, `stop`, `restart`, `status`
-and `logs`. Set `CQUALITY_CONTAINER=NAME` to use a named container by default
-in the current shell.
+`--id` can be placed before or after the command. The same id can be passed to
+`new`, `factory`, `config`, `start`, `stop`, `restart`, `status` and `logs`; the
+container is then named `cquality-ID`. Set `CQUALITY_ID=ID` to use
+a container id by default in the current shell.
 
 ### Examples
 
@@ -104,12 +106,12 @@ in the current shell.
 # Start SonarQube with the factory configuration
 cquality factory
 
-# Name the container and use it with later commands
-cquality new ROOT_CONFIG --name my-project
-cquality -n my-project status
+# Give the container an id and use it with later commands
+cquality new ROOT_CONFIG --id my-project
+cquality --id my-project status
 
-# Use a named container by default
-export CQUALITY_CONTAINER=my-project
+# Use a container id by default
+export CQUALITY_ID=my-project
 cquality logs -f
 
 # Once the configuration is ready, save it to ROOT_CONFIG/default
@@ -128,9 +130,10 @@ cquality new ROOT_CONFIG hotspot --limit 850m
 # Start in debug mode
 cquality new ROOT_CONFIG --debug
 
-# Show status and logs
+# Show status, logs and available containers
 cquality status
 cquality logs -f
+cquality list
 
 # Replace an existing container without confirmation
 cquality new ROOT_CONFIG --force
@@ -153,7 +156,7 @@ The source tree and the installed release share the same layout:
 
 - `src/bin/`: dispatcher, uninstaller payload and shared helpers.
 - `src/commands/`: command implementations (`new`, `factory`, `config`,
-  `start`, `stop`, `restart`, `status`, `logs`).
+  `start`, `stop`, `restart`, `status`, `logs`, `list`).
 - `src/docker/`: runtime payload (`run.sh`) and its reproducible archive.
 - `src/install.sh`, `src/uninstall.sh`: install and uninstall entry points.
 - `tests/`: functional test suite driven by `tests/CASES.yaml`.

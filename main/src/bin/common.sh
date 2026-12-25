@@ -18,7 +18,11 @@ COMMANDS_DIR="$(cd "$BIN_DIR/../commands" && pwd)"
 
 DOCKER_DIR="$(cd "$BIN_DIR/../docker" && pwd)"
 
-CONTAINER="${CQUALITY_CONTAINER:-cquality}"
+if [ -n "${CQUALITY_ID:-}" ]; then
+    CONTAINER="cquality-${CQUALITY_ID}"
+else
+    CONTAINER="cquality"
+fi
 
 die() {
     echo "error: $*" >&2

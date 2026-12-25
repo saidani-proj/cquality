@@ -24,7 +24,7 @@ cquality, run a custom SonarQube container for your project
 Options :
    --help, -h       Print this help and quit
    --version, -v    Print current version and quit
-   -n, --name [N]   Container name, default value : cquality
+   --id [ID]        Container id, container name : cquality-ID
    --image [N]      SonarQube image name, default value : sonarqube
    --port [P]       Exposed port, default value : 9000
    --limit [L]      Memory limit (example 800m), default value : no limit
@@ -42,12 +42,14 @@ Commands :
    restart     Restart cquality container
    status      Show cquality container status
    logs        Show SonarQube logs
+   list        List available cquality containers
 
 Run 'cquality COMMAND --help' for more information on a command
 See https://github.com/saidani-proj/cquality for more details and examples
 EOF
 }
 
+container_id="${CQUALITY_ID:-}"
 args=()
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -55,15 +57,14 @@ while [ $# -gt 0 ]; do
             export CQUALITY_VERBOSE=1
             shift
             ;;
-        -n | --name)
+        --id)
             require_value "$1" "${2:-}"
-            export CQUALITY_CONTAINER="$2"
+            container_id="$2"
             shift 2
             ;;
-        -n=* | --name=*)
-            container="${1#*=}"
-            [ -n "$container" ] || die "option '${1%%=*}' requires a value"
-            export CQUALITY_CONTAINER="$container"
+        --id=*)
+            container_id="${1#*=}"
+            [ -n "$container_id" ] || die "option '${1%%=*}' requires a value"
             shift
             ;;
         *)
@@ -73,7 +74,14 @@ while [ $# -gt 0 ]; do
     esac
 done
 set -- "${args[@]}"
-validate_container_name "${CQUALITY_CONTAINER:-cquality}"
+if [ -n "$container_id" ]; then
+    export CQUALITY_ID="$container_id"
+    container_name="cquality-${container_id}"
+else
+    unset CQUALITY_ID
+    container_name="cquality"
+fi
+validate_container_name "$container_name"
 
 case "${1:-}" in
     -h | --help)
@@ -114,6 +122,10 @@ case "${1:-}" in
         shift
         exec "$COMMANDS_DIR/logs.sh" "$@"
         ;;
+    list)
+        shift
+        exec "$COMMANDS_DIR/list.sh" "$@"
+        ;;
     "")
         echo "Command must be specified" >&2
         show_help
@@ -121,7 +133,7 @@ case "${1:-}" in
         ;;
     *)
         echo "Unknown command '$1'" >&2
-        echo "Only 'new', 'factory', 'config', 'start', 'stop', 'restart', 'status' and 'logs' are accepted" >&2
+        echo "Only 'new', 'factory', 'config', 'start', 'stop', 'restart', 'status', 'logs' and 'list' are accepted" >&2
         show_help
         exit 1
         ;;

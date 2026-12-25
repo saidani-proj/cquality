@@ -10,7 +10,7 @@ Usage : cquality start [OPTIONS]
 
 Start stopped cquality container
 
-  -n, --name [N] Container name (default: cquality)
+  --id [ID]      Container id (container name: cquality-ID)
   --debug        Attach to the container with -ai
   --verbose      Print detailed steps
   --help, -h     Print this help and quit

@@ -153,26 +153,28 @@ On machines with limited memory (*RAM*), *SonarQube* may freeze. Use the
 cquality new ROOT_CONFIG CONFIG_NAME --limit 850m
 ```
 
-## Name the container
+## Identify the container
 
-By default cquality names the container `cquality`. Use `-n NAME` or
-`--name NAME` to choose another name, for example to run more than one
+By default cquality names the container `cquality`. Use `--id ID` to run
+another container named `cquality-ID`, for example to run more than one
 SonarQube container:
 
 ```bash
-cquality new ROOT_CONFIG --name my-way
-cquality -n my-way status
+cquality new ROOT_CONFIG --id my-way
+cquality --id my-way status
 ```
 
-Pass the same name to every command (`new`, `factory`, `config`, `start`,
-`stop`, `restart`, `status`, `logs`), or export `CQUALITY_CONTAINER=my-way`
-once in the current shell:
+Pass the same id to every command (`new`, `factory`, `config`, `start`, `stop`,
+`restart`, `status`, `logs`), or export `CQUALITY_ID=my-way` once in the current
+shell:
 
 ```bash
-export CQUALITY_CONTAINER=my-way
+export CQUALITY_ID=my-way
 cquality logs -f
 cquality stop
 ```
+
+Use `cquality list` to list the available cquality containers.
 
 ## Choose the SonarQube version
 

@@ -15,7 +15,7 @@ Save, load, list or remove a cquality configuration
 
   ROOT_CONFIG    Directory containing configurations
   CONFIG_NAME    Configuration name (default: default)
-  -n, --name [N] Container name (default: cquality)
+  --id [ID]      Container id (container name: cquality-ID)
   --no-verify    Skip configuration and container validation
   --force, --yes Remove without confirmation
   --verbose      Print detailed steps

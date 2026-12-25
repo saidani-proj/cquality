@@ -20,8 +20,8 @@ Usage: $prog [OPTIONS]
 Remove cquality and cquality-uninstall from ~/.local/bin
 
   --system    Remove the system-wide installation from /usr/local (requires root)
-  -n, --name [N]
-              Container name to remove (default: cquality)
+  --id [ID]
+              Container id to remove (container name: cquality-ID, default: cquality)
   --dry-run   Print what would be removed, without changing anything
   --keep-data Keep the cquality container (Docker images are kept)
   --force, --yes
@@ -34,6 +34,7 @@ system=0
 dry_run=0
 keep_data=0
 force=0
+container_id="${CQUALITY_ID:-}"
 while [ $# -gt 0 ]; do
     case "$1" in
         --system)
@@ -52,15 +53,14 @@ while [ $# -gt 0 ]; do
             force=1
             shift
             ;;
-        -n | --name)
+        --id)
             require_value "$1" "${2:-}"
-            export CQUALITY_CONTAINER="$2"
+            container_id="$2"
             shift 2
             ;;
-        -n=* | --name=*)
-            container="${1#*=}"
-            [ -n "$container" ] || die "option '${1%%=*}' requires a value"
-            export CQUALITY_CONTAINER="$container"
+        --id=*)
+            container_id="${1#*=}"
+            [ -n "$container_id" ] || die "option '${1%%=*}' requires a value"
             shift
             ;;
         -h | --help)
@@ -68,12 +68,16 @@ while [ $# -gt 0 ]; do
             exit 0
             ;;
         *)
-            echo "error: unknown option '$1' (expected --system, -n/--name, --dry-run, --keep-data or --force)" >&2
+            echo "error: unknown option '$1' (expected --system, --id, --dry-run, --keep-data or --force)" >&2
             exit 1
             ;;
     esac
 done
-CONTAINER="${CQUALITY_CONTAINER:-cquality}"
+if [ -n "$container_id" ]; then
+    CONTAINER="cquality-${container_id}"
+else
+    CONTAINER="cquality"
+fi
 validate_container_name "$CONTAINER"
 
 if [ "$system" -eq 1 ]; then

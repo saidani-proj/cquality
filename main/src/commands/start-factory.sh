@@ -10,7 +10,7 @@ Usage : cquality factory [OPTIONS]
 
 Start new cquality container using factory configuration
 
-  -n, --name [N] Container name (default: cquality)
+  --id [ID]      Container id (container name: cquality-ID)
   --image [N]    SonarQube image name (default: sonarqube)
   --port [P]     Exposed port (default: 9000)
   --limit [L]    Memory limit (example: 850m)

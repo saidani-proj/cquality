@@ -10,7 +10,7 @@ Usage : cquality logs [OPTIONS]
 
 Show SonarQube logs
 
-  -n, --name [N] Container name (default: cquality)
+  --id [ID]      Container id (container name: cquality-ID)
   -f, --follow   Follow log output
   --verbose      Print detailed steps
   --help, -h     Print this help and quit

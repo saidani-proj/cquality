@@ -10,7 +10,7 @@ Usage : cquality status [OPTIONS]
 
 Show cquality container status
 
-  -n, --name [N] Container name (default: cquality)
+  --id [ID]      Container id (container name: cquality-ID)
   --verbose      Print detailed steps
   --help, -h     Print this help and quit
 EOF

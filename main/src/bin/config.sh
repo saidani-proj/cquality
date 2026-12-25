@@ -105,7 +105,7 @@ Save the current container configuration into ROOT_CONFIG/CONFIG_NAME.
 
   ROOT_CONFIG    Directory containing configurations
   CONFIG_NAME    Configuration name (default: default)
-  -n, --name [N] Container name (default: cquality)
+  --id [ID]      Container id (container name: cquality-ID)
   --no-verify    Skip container validation
   --verbose      Print detailed steps
   --help, -h     Print this help and quit
@@ -161,7 +161,7 @@ Load ROOT_CONFIG/CONFIG_NAME into the container.
 
   ROOT_CONFIG    Directory containing configurations
   CONFIG_NAME    Configuration name (default: default)
-  -n, --name [N] Container name (default: cquality)
+  --id [ID]      Container id (container name: cquality-ID)
   --no-verify    Skip archive and container validation
   --verbose      Print detailed steps
   --help, -h     Print this help and quit
@@ -216,7 +216,7 @@ Usage : $prog ROOT_CONFIG
 List the configurations found in ROOT_CONFIG.
 
   ROOT_CONFIG    Directory containing configurations
-  -n, --name [N] Container name (default: cquality)
+  --id [ID]      Container id (container name: cquality-ID)
   --verbose      Print detailed steps
   --help, -h     Print this help and quit
 EOF
@@ -264,7 +264,7 @@ Remove ROOT_CONFIG/CONFIG_NAME.
 
   ROOT_CONFIG    Directory containing configurations
   CONFIG_NAME    Configuration name
-  -n, --name [N] Container name (default: cquality)
+  --id [ID]      Container id (container name: cquality-ID)
   --force, --yes Remove without confirmation
   --verbose      Print detailed steps
   --help, -h     Print this help and quit

@@ -52,6 +52,9 @@ cases:
       - name: logs
         command: cquality logs --help
         expect: '"Usage : cquality logs", code 0'
+      - name: list
+        command: cquality list --help
+        expect: '"Usage : cquality list", code 0'
 
   - name: new
     children:
@@ -146,44 +149,53 @@ cases:
         context: docker not installed
         expect: error propagated, non-zero code
 
-  - name: container_name
+  - name: container_id
     children:
-      - name: new_named
-        context: --name is passed after the command
-        expect: creates and starts the named container with copied configs
-      - name: factory_named
-        context: -n is passed before the command
-        expect: creates the named container through docker run
+      - name: new_with_id
+        context: --id is passed after the command
+        expect: creates and starts the cquality-ID container with copied configs
+      - name: factory_with_id
+        context: --id is passed before the command
+        expect: creates the cquality-ID container through docker run
       - name: equals
-        command: cquality factory --name=demo
-        expect: accepts --name=NAME
-      - name: short_equals
-        command: cquality factory -n=demo
-        expect: accepts -n=NAME
+        command: cquality factory --id=demo
+        expect: accepts --id=ID and names the container cquality-ID
+      - name: short_option_rejected
+        command: cquality factory -i demo
+        expect: '"unknown option ''-i''", code 1'
       - name: lifecycle
-        context: a named container exists
-        expect: start, stop, restart, status and logs use the named container
+        context: a cquality-ID container exists
+        expect: start, stop, restart, status and logs use the cquality-ID container
       - name: config
-        context: the named container exists
-        expect: config save uses the named container
+        context: the cquality-ID container exists
+        expect: config save uses the cquality-ID container
       - name: env_var
-        context: CQUALITY_CONTAINER=demo is exported
-        expect: commands use the environment container name
-      - name: replaces_named
-        context: a container with the requested name exists
-        expect: replacement validation targets the named container
-      - name: invalid_name
-        command: cquality factory --name ../escape
+        context: CQUALITY_ID=demo is exported
+        expect: commands use the cquality-ID container name
+      - name: replaces_with_id
+        context: a cquality-ID container exists
+        expect: replacement validation targets the cquality-ID container
+      - name: invalid_id
+        command: cquality factory --id ../escape
         expect: '"invalid container name", code 1'
       - name: missing_value
-        command: cquality factory --name
-        expect: '"option ''--name'' requires a value", code 1'
-      - name: missing_short_value
-        command: cquality factory -n
-        expect: '"option ''-n'' requires a value", code 1'
-      - name: uninstall_removes_named
-        context: a named container exists and the uninstaller runs without --keep-data
-        expect: removes the named container
+        command: cquality factory --id
+        expect: '"option ''--id'' requires a value", code 1'
+      - name: old_name_option
+        command: cquality factory --name demo
+        expect: '"unknown option ''--name''", code 1'
+      - name: uninstall_removes_with_id
+        context: a cquality-ID container exists and the uninstaller runs with --id
+        expect: removes the cquality-ID container
+
+  - name: list
+    children:
+      - name: empty
+        command: cquality list
+        expect: '"no containers found", code 0'
+      - name: containers
+        context: cquality, cquality-demo and an unrelated container exist
+        expect: lists cquality and cquality-demo but not unrelated containers
 
   - name: start
     children:

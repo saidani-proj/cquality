@@ -25,7 +25,7 @@ the restore script executed inside the container.
 cquality COMMAND [OPTIONS]
         │
         ▼
-src/bin/cquality.sh          dispatcher: VERSION, --verbose, -n/--name, command lookup
+src/bin/cquality.sh          dispatcher: VERSION, --verbose, --id, command lookup
         │ exec
         ▼
 src/commands/<command>.sh      argument parsing and orchestration
@@ -38,12 +38,12 @@ src/bin/config.sh              configuration save/load/list/remove logic
 Docker container  +  ROOT_CONFIG/CONFIG_NAME/*.tar.gz
 ```
 
-The dispatcher extracts global options (`--verbose`, `-n` and `--name`) before
-dispatching. Container name defaults to `cquality`, can be overridden with
-`-n NAME` or `--name NAME` (or `CQUALITY_CONTAINER=NAME`), and is honored by
-every command (`new`, `factory`, `config`, `start`, `stop`, `restart`, `status`,
-`logs` and `cquality-uninstall`, which removes the container by default unless
-`--keep-data` is passed).
+The dispatcher extracts global options (`--verbose` and `--id`) before
+dispatching. The container name defaults to `cquality`; with `--id ID` (or
+`CQUALITY_ID=ID`), it becomes `cquality-ID`. It is honored by
+every command (`new`, `factory`, `config`, `start`, `stop`, `restart`, `status`
+and `logs`, as well as `cquality-uninstall`, which removes the container by
+default unless `--keep-data` is passed).
 
 ## Repository layout
 
@@ -128,6 +128,11 @@ and the installed `run.tar.gz` into the container.
 `start`, `stop`, `restart`, `status` and `logs` are thin wrappers around the
 matching Docker commands. `status` exits 1 when the container does not exist.
 
+### `list`
+
+Lists the existing cquality containers (`cquality` and `cquality-*`) using
+`docker ps -a`, including stopped containers.
+
 ## Runtime restore
 
 `src/docker/run.sh` runs inside the container before SonarQube starts:
@@ -147,7 +152,7 @@ leave the container with a half-replaced configuration.
 ## Uninstall
 
 `cquality-uninstall` removes the installed command and program files. It also
-removes the container (default `cquality`, overridable with `-n`/`--name`) by
+removes the container (default `cquality`, or `cquality-ID` with `--id`) by
 default; pass `--keep-data` to leave the container in place. Docker images are
 never removed. `--dry-run` previews the removal, and `--force`/`--yes` skips
 confirmation.
@@ -160,7 +165,8 @@ confirmation.
 - Ports must be in 1-65535. `CONFIG_NAME` rejects empty values, `.`, `..`,
   slashes and characters outside `A-Z a-z 0-9 . _ -`.
 - Container names must start with a letter or digit and use only letters,
-  digits, `.`, `_` and `-`; the default is `cquality`.
+  digits, `.`, `_` and `-`; the default is `cquality`, and `--id ID`
+  produces `cquality-ID`.
 - Replacement and removal ask for confirmation on a TTY. Non-interactive
   callers must pass `--force`/`--yes`.
 - Temporary directories use `XDG_RUNTIME_DIR` when available and are always
@@ -201,8 +207,9 @@ installer all read it.
 
 - Public commands live in `src/commands/`; shared logic lives in `src/bin/`.
 - `config save/load/list/remove` is the single public configuration API.
-- `--image` selects the SonarQube image; `-n`/`--name` selects the Docker
-  container name, defaulting to `cquality`.
+- `--image` selects the SonarQube image; `--id` selects the container id
+  (the container is named `cquality-ID`), defaulting to the `cquality`
+  container.
 - User-facing messages go to stdout; errors and verbose traces go to stderr.
 - Archives are validated before destructive operations, and replacements are
   staged before old data is removed.

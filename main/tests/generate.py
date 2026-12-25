@@ -225,111 +225,117 @@ out="$("$CQUALITY" factory 2>&1)"; code=$?
 [ "$code" -ne 0 ] || fail "expected non-zero exit code"
 assert_contains "$out" "docker"
 ''',
-    "container_name.new_named": '''setup_env
+    "container_id.new_with_id": '''setup_env
 root="$TEST_DIR/images"; make_image_root "$root" default
 seed_container cquality stopped
-seed_container demo stopped
-out="$("$CQUALITY" new "$root" --name demo --force 2>&1)"; code=$?
+seed_container cquality-demo stopped
+out="$("$CQUALITY" new "$root" --id demo --force 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_log_contains "docker stop demo"
-assert_log_contains "docker rm -v demo"
-assert_log_not_contains "docker stop cquality"
-assert_log_contains "docker container create -it --name demo -p 9000:9000"
-assert_log_contains "docker cp $root/default/conf.tar.gz demo:/opt/sonarqube"
-assert_log_contains "docker cp $root/default/extensions.tar.gz demo:/opt/sonarqube"
-assert_log_contains "docker cp $root/default/data.tar.gz demo:/opt/sonarqube"
-assert_log_contains "/docker/run.tar.gz demo:/opt/sonarqube"
-assert_log_contains "docker start demo"
-grep -q '^demo:running' "$MOCK_STATE" || fail "named container not running"
+assert_log_contains "docker stop cquality-demo"
+assert_log_contains "docker rm -v cquality-demo"
+grep -qx 'docker stop cquality' "$MOCK_DOCKER_LOG" && fail "default container should be untouched"
+assert_log_contains "docker container create -it --name cquality-demo -p 9000:9000"
+assert_log_contains "docker cp $root/default/conf.tar.gz cquality-demo:/opt/sonarqube"
+assert_log_contains "docker cp $root/default/extensions.tar.gz cquality-demo:/opt/sonarqube"
+assert_log_contains "docker cp $root/default/data.tar.gz cquality-demo:/opt/sonarqube"
+assert_log_contains "/docker/run.tar.gz cquality-demo:/opt/sonarqube"
+assert_log_contains "docker start cquality-demo"
+grep -q '^cquality-demo:running' "$MOCK_STATE" || fail "identified container not running"
 grep -q '^cquality:stopped' "$MOCK_STATE" || fail "default container should be untouched"
 ''',
-    "container_name.factory_named": '''setup_env
-out="$("$CQUALITY" -n demo factory 2>&1)"; code=$?
+    "container_id.factory_with_id": '''setup_env
+out="$("$CQUALITY" --id demo factory 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_log_contains "docker run --name demo -d -p 9000:9000 sonarqube"
-grep -q '^demo:running' "$MOCK_STATE" || fail "named container not running"
+assert_log_contains "docker run --name cquality-demo -d -p 9000:9000 sonarqube"
+grep -q '^cquality-demo:running' "$MOCK_STATE" || fail "identified container not running"
 grep -q '^cquality:' "$MOCK_STATE" && fail "default container should not be created"
 ''',
-    "container_name.equals": '''setup_env
-out="$("$CQUALITY" factory --name=demo 2>&1)"; code=$?
+    "container_id.equals": '''setup_env
+out="$("$CQUALITY" factory --id=demo 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_log_contains "docker run --name demo -d -p 9000:9000 sonarqube"
-grep -q '^demo:running' "$MOCK_STATE" || fail "named container not running"
+assert_log_contains "docker run --name cquality-demo -d -p 9000:9000 sonarqube"
+grep -q '^cquality-demo:running' "$MOCK_STATE" || fail "identified container not running"
 ''',
-    "container_name.short_equals": '''setup_env
-out="$("$CQUALITY" factory -n=demo 2>&1)"; code=$?
-assert_eq "$code" "0" "exit code"
-assert_log_contains "docker run --name demo -d -p 9000:9000 sonarqube"
-grep -q '^demo:running' "$MOCK_STATE" || fail "named container not running"
-''',
-    "container_name.lifecycle": '''setup_env
-seed_container demo stopped
+    "container_id.lifecycle": '''setup_env
+seed_container cquality-demo stopped
 seed_container cquality stopped
-out="$("$CQUALITY" -n demo start 2>&1)"; code=$?
+out="$("$CQUALITY" --id demo start 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_log_contains "docker start demo"
-grep -q '^demo:running' "$MOCK_STATE" || fail "named container not started"
-out="$("$CQUALITY" stop --name demo 2>&1)"; code=$?
+assert_log_contains "docker start cquality-demo"
+grep -q '^cquality-demo:running' "$MOCK_STATE" || fail "identified container not started"
+out="$("$CQUALITY" stop --id demo 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_log_contains "docker stop demo"
-grep -q '^demo:stopped' "$MOCK_STATE" || fail "named container not stopped"
-out="$("$CQUALITY" restart -n=demo 2>&1)"; code=$?
+assert_log_contains "docker stop cquality-demo"
+grep -q '^cquality-demo:stopped' "$MOCK_STATE" || fail "identified container not stopped"
+out="$("$CQUALITY" restart --id=demo 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_log_contains "docker restart demo"
-grep -q '^demo:running' "$MOCK_STATE" || fail "named container not restarted"
-out="$("$CQUALITY" status --name demo 2>&1)"; code=$?
+assert_log_contains "docker restart cquality-demo"
+grep -q '^cquality-demo:running' "$MOCK_STATE" || fail "identified container not restarted"
+out="$("$CQUALITY" status --id demo 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "demo: running"
-out="$("$CQUALITY" -n demo logs 2>&1)"; code=$?
+assert_contains "$out" "cquality-demo: running"
+out="$("$CQUALITY" --id demo logs 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_log_contains "docker logs demo"
-assert_log_not_contains "docker start cquality"
-assert_log_not_contains "docker stop cquality"
-assert_log_not_contains "docker restart cquality"
+assert_log_contains "docker logs cquality-demo"
+for cmd in "docker start cquality" "docker stop cquality" "docker restart cquality"; do
+    grep -qx "$cmd" "$MOCK_DOCKER_LOG" && fail "default container should be untouched"
+done
 grep -q '^cquality:stopped' "$MOCK_STATE" || fail "default container should be untouched"
 ''',
-    "container_name.config": '''setup_env
+    "container_id.config": '''setup_env
 root="$TEST_DIR/images"; make_image_root "$root" default
-seed_container demo stopped
+seed_container cquality-demo stopped
 seed_container_images
-out="$("$CQUALITY" -n demo config save "$root" 2>&1)"; code=$?
+out="$("$CQUALITY" --id demo config save "$root" 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_log_contains "docker cp demo:/opt/sonarqube/conf -"
-assert_log_contains "docker cp demo:/opt/sonarqube/extensions -"
-assert_log_contains "docker cp demo:/opt/sonarqube/data -"
+assert_log_contains "docker cp cquality-demo:/opt/sonarqube/conf -"
+assert_log_contains "docker cp cquality-demo:/opt/sonarqube/extensions -"
+assert_log_contains "docker cp cquality-demo:/opt/sonarqube/data -"
 for d in conf extensions data; do
     assert_file_exists "$root/default/$d.tar.gz"
 done
-out="$("$CQUALITY" config save "$root" --name cquality 2>&1)"; code=$?
+out="$("$CQUALITY" config save "$root" 2>&1)"; code=$?
 [ "$code" -ne 0 ] || fail "expected non-zero exit code"
 assert_contains "$out" "container 'cquality' does not exist"
 ''',
-    "container_name.env_var": '''setup_env
-export CQUALITY_CONTAINER=demo
+    "container_id.env_var": '''setup_env
+export CQUALITY_ID=demo
 out="$("$CQUALITY" factory 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_log_contains "docker run --name demo -d -p 9000:9000 sonarqube"
-grep -q '^demo:running' "$MOCK_STATE" || fail "named container not running"
+assert_log_contains "docker run --name cquality-demo -d -p 9000:9000 sonarqube"
+grep -q '^cquality-demo:running' "$MOCK_STATE" || fail "identified container not running"
 ''',
-    "container_name.replaces_named": '''setup_env
+    "container_id.replaces_with_id": '''setup_env
 root="$TEST_DIR/images"; make_image_root "$root" default
-seed_container demo stopped
+seed_container cquality-demo stopped
 seed_container cquality stopped
-out="$("$CQUALITY" new "$root" -n demo 2>&1)"; code=$?
+out="$("$CQUALITY" new "$root" --id demo 2>&1)"; code=$?
 [ "$code" -ne 0 ] || fail "expected non-zero exit code"
-assert_contains "$out" "container 'demo' already exists; use --force"
+assert_contains "$out" "container 'cquality-demo' already exists; use --force"
 assert_log_not_contains "docker container create"
-grep -q '^demo:stopped' "$MOCK_STATE" || fail "named container should be untouched"
+grep -q '^cquality-demo:stopped' "$MOCK_STATE" || fail "identified container should be untouched"
 grep -q '^cquality:stopped' "$MOCK_STATE" || fail "default container should be untouched"
 ''',
-    "container_name.uninstall_removes_named": '''setup_env
+    "container_id.uninstall_removes_with_id": '''setup_env
 "$INSTALL_SH" >/dev/null
-seed_container demo running
-out="$("$UNINSTALL_SH" --force --name demo 2>&1)"; code=$?
+seed_container cquality-demo running
+out="$("$UNINSTALL_SH" --force --id demo 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "removed container demo"
+assert_contains "$out" "removed container cquality-demo"
 assert_file_missing "$HOME/.local/bin/cquality"
-grep -q '^demo:' "$MOCK_STATE" && fail "named container should be removed"
+grep -q '^cquality-demo:' "$MOCK_STATE" && fail "identified container should be removed"
+''',
+    "list.containers": '''setup_env
+seed_container cquality running
+seed_container cquality-demo stopped
+seed_container unrelated running
+out="$("$CQUALITY" list 2>&1)"; code=$?
+assert_eq "$code" "0" "exit code"
+assert_contains "$out" "cquality"
+assert_contains "$out" "cquality-demo"
+case "$out" in
+    *unrelated*) fail "list should not include unrelated containers" ;;
+esac
 ''',
     "start.default": '''setup_env
 seed_container cquality stopped
@@ -827,7 +833,7 @@ for member in \\
     commands/archive-config.sh \\
     commands/config.sh commands/config-save.sh commands/config-load.sh \\
     commands/config-list.sh commands/config-remove.sh \\
-    commands/restart.sh commands/status.sh commands/logs.sh \\
+    commands/restart.sh commands/status.sh commands/logs.sh commands/list.sh \\
     docker/run.tar.gz VERSION install.sh uninstall.sh; do
     assert_archive_contains "$archive" "$member"
 done

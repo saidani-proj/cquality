@@ -16,7 +16,7 @@ for member in \
     commands/archive-config.sh \
     commands/config.sh commands/config-save.sh commands/config-load.sh \
     commands/config-list.sh commands/config-remove.sh \
-    commands/restart.sh commands/status.sh commands/logs.sh \
+    commands/restart.sh commands/status.sh commands/logs.sh commands/list.sh \
     docker/run.tar.gz VERSION install.sh uninstall.sh; do
     assert_archive_contains "$archive" "$member"
 done
