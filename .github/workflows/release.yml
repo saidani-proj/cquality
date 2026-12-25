@@ -40,7 +40,7 @@ jobs:
           cache-dependency-path: qstatus/app/pom.xml
 
       - name: Install Python test dependency
-        run: pip install pyyaml
+        run: "pip install --only-binary :all: pyyaml==6.0.5"
 
       - name: Run tests
         run: make test

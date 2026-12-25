@@ -2,7 +2,7 @@
 # Case:   install_uninstall.uninstall_default_user
 # Command: ./uninstall.sh --force
 # Context: 
-# Expect:  removes the command, the uninstaller and ~/.local/lib/cquality
+# Expect:  removes the command, the uninstaller, ~/.local/lib/cquality and the container
 set -uo pipefail
 source "$(cd "$(dirname "$0")/.." && pwd)/lib.sh"
 setup_env

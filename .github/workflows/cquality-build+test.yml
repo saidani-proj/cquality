@@ -35,11 +35,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y shellcheck
-          go install mvdan.cc/sh/v3/cmd/shfmt@v3.15.0
+          go install mvdan.cc/sh/v3/cmd/shfmt@v3.15.0 # NOSONAR(githubactions:S8545)
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Install Python test dependency
-        run: pip install pyyaml
+        run: "pip install --only-binary :all: pyyaml==6.0.5"
 
       - name: Lint
         run: make lint

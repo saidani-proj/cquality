@@ -43,6 +43,8 @@ jobs:
         run: cquality new ./qstatus/cquality/configs --image sonarqube:26.12.0.136340-community
 
       - name: Wait for SonarQube
+        env:
+          SONAR_USER_TOKEN: ${{ secrets.SONAR_USER_TOKEN }}
         run: |
           for attempt in $(seq 1 60); do
             status="$(curl -fsS --max-time 5 "${SONAR_URL}/api/system/status" 2>/dev/null || true)"
@@ -56,14 +58,18 @@ jobs:
             fi
             sleep 5
           done
-          qstatus --check --count 60 --sleep 10000 --url "$SONAR_URL" --token squ_35868a6b6f9de9b07c7b2659881ca1a94434a119
+          qstatus --check --count 60 --sleep 10000 --url "$SONAR_URL" --token "$SONAR_USER_TOKEN"
 
       - name: Build, Test & Analyze
         working-directory: qstatus/app
-        run: ./mvnw -B jacoco:prepare-agent test sonar:sonar -Dsonar.host.url="$SONAR_URL" -Dsonar.token=sqa_f1a4114373ce5ca162cd0f6adabbb8a78efe0269
+        env:
+          SONAR_ANALYSIS_TOKEN: ${{ secrets.SONAR_ANALYSIS_TOKEN }}
+        run: ./mvnw -B jacoco:prepare-agent test sonar:sonar -Dsonar.host.url="$SONAR_URL" -Dsonar.token="$SONAR_ANALYSIS_TOKEN"
 
       - name: Check issues
-        run: qstatus -r --path ./sonarqube-issues.html --url "$SONAR_URL" --project:org.qstatus:qstatus ./qstatus/app --token squ_35868a6b6f9de9b07c7b2659881ca1a94434a119
+        env:
+          SONAR_USER_TOKEN: ${{ secrets.SONAR_USER_TOKEN }}
+        run: qstatus -r --path ./sonarqube-issues.html --url "$SONAR_URL" --project:org.qstatus:qstatus ./qstatus/app --token "$SONAR_USER_TOKEN"
 
       - name: Upload report
         if: failure()

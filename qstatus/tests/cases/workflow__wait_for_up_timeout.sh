@@ -22,6 +22,7 @@ chmod 755 "$TEST_DIR/mock-bin/curl" "$TEST_DIR/mock-bin/sleep" "$TEST_DIR/mock-b
 export MOCK_SLEEP_LOG="$TEST_DIR/sleep.log"
 export MOCK_QSTATUS_LOG="$TEST_DIR/qstatus.log"
 export SONAR_URL="http://localhost:9000"
+export SONAR_USER_TOKEN="squ_test_token"
 : >"$MOCK_SLEEP_LOG"
 : >"$MOCK_QSTATUS_LOG"
 out="$(bash -c "$(wait_for_sonarqube_step)" 2>&1)"

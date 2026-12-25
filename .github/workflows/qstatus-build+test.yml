@@ -38,7 +38,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y shellcheck
-          go install mvdan.cc/sh/v3/cmd/shfmt@v3.15.0
+          go install mvdan.cc/sh/v3/cmd/shfmt@v3.15.0 # NOSONAR(githubactions:S8545)
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Lint shell scripts
@@ -52,7 +52,7 @@ jobs:
 
       - name: Test install, uninstall and packaging
         run: |
-          pip install pyyaml
+          pip install --only-binary :all: pyyaml==6.0.5
           cd tests
           python3 generate.py
           ./run_all.sh
