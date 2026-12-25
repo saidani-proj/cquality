@@ -42,8 +42,6 @@ Commands :
    restart     Restart cquality container
    status      Show cquality container status
    logs        Show SonarQube logs
-   help        Print this help and quit
-   version     Print current version and quit
 
 Run 'cquality COMMAND --help' for more information on a command
 See https://github.com/saidani-proj/cquality for more details and examples
@@ -78,10 +76,10 @@ set -- "${args[@]}"
 validate_container_name "${CQUALITY_CONTAINER:-cquality}"
 
 case "${1:-}" in
-    -h | --help | help)
+    -h | --help)
         show_help
         ;;
-    -v | --version | version)
+    -v | --version)
         echo "$VERSION"
         ;;
     new)
@@ -123,7 +121,7 @@ case "${1:-}" in
         ;;
     *)
         echo "Unknown command '$1'" >&2
-        echo "Only 'new', 'factory', 'config', 'start', 'stop', 'restart', 'status', 'logs', 'help' and 'version' are accepted" >&2
+        echo "Only 'new', 'factory', 'config', 'start', 'stop', 'restart', 'status' and 'logs' are accepted" >&2
         show_help
         exit 1
         ;;

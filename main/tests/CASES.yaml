@@ -6,9 +6,6 @@ cases:
       - name: no_argument
         command: cquality
         expect: 'says "Command must be specified", prints usage, code 1'
-      - name: help
-        command: cquality help
-        expect: prints usage, code 0
       - name: flag_h
         command: cquality -h
         expect: prints usage, code 0
@@ -18,9 +15,6 @@ cases:
 
   - name: version
     children:
-      - name: command
-        command: cquality version
-        expect: '"1.0.0", code 0'
       - name: flag_long
         command: cquality --version
         expect: '"1.0.0", code 0'

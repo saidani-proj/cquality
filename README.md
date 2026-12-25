@@ -15,8 +15,16 @@ This repository contains two complementary command-line tools built around
 
 | Tool | Command | Purpose |
 | ---- | ------- | ------- |
-| [cquality](main/README.md) | `cquality` | Runs a SonarQube container with a custom, reproducible configuration. |
+| [cquality](main/README.md) | `cquality` | Runs a SonarQube container with a custom, reproducible configuration. Requires [Docker](https://docs.docker.com/engine/install/). |
 | [qstatus](qstatus/README.md) | `qstatus` | Checks SonarQube issues to gate a CI pipeline, with an optional HTML report. |
+
+### cquality and Docker
+
+**cquality requires [Docker](https://docs.docker.com/engine/install/)** and invokes
+the `docker` command to manage SonarQube containers. Configure Docker so it can
+be used by a non-root user by following the
+[Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
+guide; otherwise run `cquality` commands with `sudo`.
 
 ## Overview
 

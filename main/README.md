@@ -12,7 +12,11 @@ at any time.
 
 ## Requirements
 
-- [Docker](https://www.docker.com).
+- [Docker](https://docs.docker.com/engine/install/), required to run SonarQube
+  containers. Configure Docker so it can be used by a non-root user by following
+  the
+  [Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
+  guide; otherwise run `cquality` commands with `sudo`.
 - `bash`, standard coreutils (`mktemp`, `realpath`, `stat`, ...), `tar`, `gzip`
   and `base64`. The installer explicitly checks for `tar`, `gzip` and `base64`.
 - `curl` or `wget` when fetching the release installer to pipe it to bash
@@ -73,8 +77,6 @@ cquality COMMAND [OPTIONS]
 | `restart`               | Restart the container                                                |
 | `status`                | Show the container status                                            |
 | `logs [-f]`             | Show SonarQube logs (`-f` to follow)                                 |
-| `help`                  | Print this help and quit                                             |
-| `version`               | Print the current version and quit                                   |
 
 ### Options
 
