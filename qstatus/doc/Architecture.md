@@ -132,7 +132,7 @@ own real path, so symlinks are safe.
 | `--help`, `-h` | Print usage and exit 0. |
 | `--version`, `-v` | Print the version and exit 0. |
 | `--url URL` | SonarQube base URL (default `http://localhost:9000`). |
-| `--token TOKEN` | SonarQube token (default `$SONAR_TOKEN`). |
+| `--token TOKEN` | SonarQube token (default `$SONAR_USER_TOKEN`). |
 | `--config FILE` | Read defaults from a properties file. |
 | `--check`, `-c` | Only wait for SonarQube to be ready, then exit 0. |
 | `--count N` | Maximum number of attempts (default 20). |
@@ -195,7 +195,7 @@ and logs each attempt.
   credentials) and `403` stop the request immediately instead of retrying.
 - `/api/issues/search` is queried with `resolved=false` and the `severities`
   filter derived from `--fail-on` to count issues.
-- When `--token` or `SONAR_TOKEN` is set, every request uses that token as
+- When `--token` or `SONAR_USER_TOKEN` is set, every request uses that token as
   Basic credentials; otherwise administrator requests fall back to
   `admin:admin`.
 - JSON is parsed with `org.json`.

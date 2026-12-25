@@ -64,7 +64,7 @@ public class Reader {
     config.setProjects(projects);
 
     if (config.getToken() == null) {
-      config.setToken(System.getenv("SONAR_TOKEN"));
+      config.setToken(System.getenv("SONAR_USER_TOKEN"));
     }
 
     return config;

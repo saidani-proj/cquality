@@ -87,7 +87,7 @@ public class Finder {
   private FinderException toFinderException(ClientException exception) {
     if (exception.getResponseCode() == Client.HTTP_UNAUTHORIZED) {
       logger.err("Authentication required (HTTP 401): provide a SonarQube User Token");
-      logger.err("Use --token or set SONAR_TOKEN with a User Token from an administrator account");
+      logger.err("Use --token or set SONAR_USER_TOKEN with a User Token from an administrator account");
       logger.err(SystemLogger.BLOCK_END);
       return new FinderException(
           "Waiting analysis failed: authentication required (HTTP 401), use a User Token with "

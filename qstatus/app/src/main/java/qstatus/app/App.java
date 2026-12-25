@@ -64,7 +64,7 @@ public class App {
     showHelpItem("   --help, -h            Print this help and quit");
     showHelpItem("   --version, -v         Print current version and quit");
     showHelpItem("   --url URL             SonarQube URL, default value : http://localhost:9000");
-    showHelpItem("   --token TOKEN         SonarQube token, default value : $SONAR_TOKEN");
+    showHelpItem("   --token TOKEN         SonarQube token, default value : $SONAR_USER_TOKEN");
     showHelpItem("   --config FILE         Read defaults from a properties file (url, token, count, sleep,");
     showHelpItem("                         fail-on, report, path, encoding, check, project.KEY=SRC_DIR)");
     showHelpItem("   --check, -c           Check if SonarQube instance responds");

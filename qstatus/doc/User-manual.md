@@ -92,7 +92,7 @@ qstatus [OPTIONS]
 | `--help`, `-h` | Print the built-in help and exit `0`. |
 | `--version`, `-v` | Print the version and exit `0`. |
 | `--url URL` | *SonarQube* base URL (default: `http://localhost:9000`). |
-| `--token TOKEN` | *SonarQube* token (default: `SONAR_TOKEN`, see [Authentication](#authentication)). |
+| `--token TOKEN` | *SonarQube* token (default: `SONAR_USER_TOKEN`, see [Authentication](#authentication)). |
 | `--config FILE` | Read defaults from a properties file (see [Configuration file](#configuration-file)). |
 | `--check`, `-c` | Wait until *SonarQube* is ready, without checking issues. |
 | `--count N` | Maximum number of attempts before failure (default: `20`). |
@@ -131,12 +131,12 @@ qstatus --token squ_0123456789 --fail-on major
 ```
 
 For CI jobs, avoid placing secrets directly in command lines. Set
-`SONAR_TOKEN` in the environment or store the token in a configuration file.
+`SONAR_USER_TOKEN` in the environment or store the token in a configuration file.
 The resolution order is:
 
 1. `--token` on the command line;
 2. `token` in the `--config` file, if present;
-3. the `SONAR_TOKEN` environment variable.
+3. the `SONAR_USER_TOKEN` environment variable.
 
 The token is sent as HTTP Basic credentials, using the token as the username
 and an empty password. If no token is available, administrator requests fall
@@ -318,9 +318,9 @@ and screenshots of the downloaded artifact.
   administrator account, as described in [Authentication](#authentication).
 - **`qstatus` fails waiting with `Authentication required by SonarQube (HTTP
   401)` or `Waiting analysis failed: authentication required (HTTP 401)`:** no
-  valid token was provided (for example `SONAR_TOKEN` is unset and the default
+  valid token was provided (for example `SONAR_USER_TOKEN` is unset and the default
   `admin:admin` credentials are rejected). The check stops immediately without
-  retrying. Pass `--token squ_...` or export `SONAR_TOKEN`, as described in
+  retrying. Pass `--token squ_...` or export `SONAR_USER_TOKEN`, as described in
   [Authentication](#authentication).
 - **Maven reports `No plugin found for prefix 'sonar'`:** run the command from
   `qstatus/app`, where `sonar-maven-plugin` is declared in `pom.xml`.

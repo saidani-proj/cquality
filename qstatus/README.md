@@ -63,7 +63,7 @@ qstatus [OPTIONS]
 | `--help`, `-h`        | Print this help and quit                                                 |
 | `--version`, `-v`     | Print the current version and quit                                       |
 | `--url URL`           | SonarQube URL (default: `http://localhost:9000`)                         |
-| `--token TOKEN`       | SonarQube administrator User Token (default: `$SONAR_TOKEN`)              |
+| `--token TOKEN`       | SonarQube administrator User Token (default: `$SONAR_USER_TOKEN`)              |
 | `--config FILE`       | Read defaults from a properties file (see below)                         |
 | `--check`, `-c`       | Wait for the SonarQube analysis queue to be idle (readiness check)       |
 | `--count N`           | Number of attempts before failure (default: `20`)                        |
@@ -90,7 +90,7 @@ qstatus -r --path ./sonarqube-issues.html --project:my-project ./src
 qstatus --fail-on critical
 
 # Authenticate with an administrator User Token
-SONAR_TOKEN=squ_0123456789 qstatus --fail-on major
+SONAR_USER_TOKEN=squ_0123456789 qstatus --fail-on major
 ```
 
 ### Configuration file
@@ -126,12 +126,12 @@ both:
 
 | Token | Prefix | Used by | Purpose |
 | ----- | ------ | ------- | ------- |
-| **User token** | `squ_` | `qstatus --token` (or `$SONAR_TOKEN`) | Authenticates the issue-search API calls. It inherits the permissions of the user who created it, so the account must be allowed to browse the analyzed project. |
+| **User token** | `squ_` | `qstatus --token` (or `$SONAR_USER_TOKEN`) | Authenticates the issue-search API calls. It inherits the permissions of the user who created it, so the account must be allowed to browse the analyzed project. |
 | **Analysis token** | `sqa_` (global) or `sqp_` (project) | `./mvnw sonar:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=...` | Authorizes the scanner to publish analysis results. A global analysis token works for every project; a project analysis token is restricted to a single project key. |
 
 The user token is only needed to **read** issues, while the analysis token is
 only needed to **publish** an analysis. Keep them out of the repository: pass
-the user token on the command line or through `SONAR_TOKEN`, and store the
+the user token on the command line or through `SONAR_USER_TOKEN`, and store the
 analysis token in the CI secret store.
 
 ## Tests

@@ -309,7 +309,7 @@ public class FinderTest extends StandardTest {
       assertEquals(
           "[ERR ] : Authentication required (HTTP 401): provide a SonarQube User Token"
               + System.lineSeparator()
-              + "[ERR ] : Use --token or set SONAR_TOKEN with a User Token from an administrator account"
+              + "[ERR ] : Use --token or set SONAR_USER_TOKEN with a User Token from an administrator account"
               + System.lineSeparator() + "[ERR ] : -----------------------------------------"
               + System.lineSeparator(),
           getErrContent().toString(StandardCharsets.UTF_8));
