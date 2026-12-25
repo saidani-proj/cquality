@@ -44,7 +44,7 @@ jobs:
 
       - name: Wait for SonarQube
         env:
-          SONAR_USER_TOKEN: ${{ secrets.SONAR_USER_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
           for attempt in $(seq 1 60); do
             status="$(curl -fsS --max-time 5 "${SONAR_URL}/api/system/status" 2>/dev/null || true)"
@@ -58,7 +58,7 @@ jobs:
             fi
             sleep 5
           done
-          qstatus --check --count 60 --sleep 10000 --url "$SONAR_URL" --token "$SONAR_USER_TOKEN"
+          qstatus --check --count 60 --sleep 10000 --url "$SONAR_URL" --token "$SONAR_TOKEN"
 
       - name: Build, Test & Analyze
         working-directory: qstatus/app
@@ -68,8 +68,8 @@ jobs:
 
       - name: Check issues
         env:
-          SONAR_USER_TOKEN: ${{ secrets.SONAR_USER_TOKEN }}
-        run: qstatus -r --path ./sonarqube-issues.html --url "$SONAR_URL" --project:org.qstatus:qstatus ./qstatus/app --token "$SONAR_USER_TOKEN"
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: qstatus -r --path ./sonarqube-issues.html --url "$SONAR_URL" --project:org.qstatus:qstatus ./qstatus/app --token "$SONAR_TOKEN"
 
       - name: Upload report
         if: failure()
