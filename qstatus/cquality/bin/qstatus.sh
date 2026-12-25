@@ -3,7 +3,7 @@ set -euo pipefail
 
 project_root="$(cd "$(dirname "$0")/../.." && pwd)"
 sonar_url="${SONAR_URL:-http://localhost:9000}"
-sonar_token="${SONAR_TOKEN:?SONAR_TOKEN is required}"
+sonar_token="${SONAR_USER_TOKEN:?SONAR_USER_TOKEN is required}"
 sonar_analysis_token="${SONAR_ANALYSIS_TOKEN:?SONAR_ANALYSIS_TOKEN is required}"
 
 qstatus -c --sleep 10000 --url "$sonar_url" --token "$sonar_token"
