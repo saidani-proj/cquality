@@ -18,7 +18,7 @@ cases:
       - name: runs_jar
         command: ./qstatus.sh --version
         context: jar is next to the launcher
-        expect: 'calls java -jar and prints "1.0.0", code 0'
+        expect: 'calls java -jar and prints "1.1.0", code 0'
 
   - name: install
     children:
@@ -94,7 +94,7 @@ cases:
       - name: version
         command: qstatus --version
         context: after ./install.sh
-        expect: '"1.0.0", code 0, jar resolved from lib/qstatus/bin'
+        expect: '"1.1.0", code 0, jar resolved from lib/qstatus/bin'
 
   - name: build
     context: src/build.sh compiles with Maven and stages the jar in src/
@@ -115,7 +115,7 @@ cases:
     children:
       - name: build_archive
         command: ./dist/build.sh
-        expect: builds qstatus-1.0.0.tar.gz and the installers
+        expect: builds qstatus-1.1.0.tar.gz and the installers
       - name: archive_layout
         command: (see body)
         expect: bin/ contains the launcher and the jar, plus install.sh and uninstall.sh

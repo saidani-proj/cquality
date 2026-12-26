@@ -28,7 +28,7 @@ jobs:
           cache-dependency-path: qstatus/app/pom.xml
 
       - name: Install cquality
-        run: sudo ./qstatus/deps/cquality/cquality-1.0.0-install.sh --system
+        run: sudo ./qstatus/deps/cquality/cquality-1.1.0-install.sh --system
 
       - name: Build qstatus
         run: ./qstatus/src/build.sh

@@ -1,1 +1,1 @@
-cquality-1.0.0-install.sh
+cquality-1.1.0-install.sh

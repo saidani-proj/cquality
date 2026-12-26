@@ -65,7 +65,7 @@ assert_contains "$out" "jar not found"
     "launcher.picks_latest": '''setup_env
 mkdir -p "$TEST_DIR/app"
 cp "$LAUNCHER" "$TEST_DIR/app/"
-for v in 1.0.0 2.0.0; do
+for v in 1.1.0 2.0.0; do
     printf 'fake jar\\n' >"$TEST_DIR/app/qstatus-$v-jar-with-dependencies.jar"
 done
 out="$("$TEST_DIR/app/qstatus.sh" --version 2>&1)"
@@ -77,7 +77,7 @@ assert_contains "$(cat "$MOCK_JAVA_LOG")" "qstatus-2.0.0-jar-with-dependencies.j
 out="$("$LAUNCHER" --version 2>&1)"
 code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 assert_contains "$(cat "$MOCK_JAVA_LOG")" "-jar"
 ''',
     "install.default_user": '''setup_env
@@ -205,7 +205,7 @@ assert_file_missing "$HOME/.local/lib/qstatus"
 out="$("$HOME/.local/bin/qstatus" --version 2>&1)"
 code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 assert_contains "$(cat "$MOCK_JAVA_LOG")" "lib/qstatus/bin/$JAR_NAME"
 ''',
     "build.builds_jar": '''setup_env
@@ -240,7 +240,7 @@ code=$?
 assert_eq "$code" "0" "exit code"
 archive="$(built_archive)"
 [[ -n "$archive" ]] || fail "no archive was built"
-assert_eq "$(basename "$archive")" "qstatus-1.0.0.tar.gz" "archive name"
+assert_eq "$(basename "$archive")" "qstatus-1.1.0.tar.gz" "archive name"
 installer="${archive%.tar.gz}-install.sh"
 [[ -x "$installer" ]] || fail "installer should be executable"
 latest_installer="$STAGED_PROJECT/dist/qstatus-install.sh"
@@ -287,7 +287,7 @@ assert_file_exists "$HOME/.local/lib/qstatus/bin/$JAR_NAME"
 out="$("$HOME/.local/bin/qstatus" --version 2>&1)"
 code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 ''',
     "distribution.self_contained_install": '''setup_env
 stage_project_copy
@@ -305,12 +305,12 @@ assert_file_exists "$HOME/.local/lib/qstatus/bin/$JAR_NAME"
 out="$("$HOME/.local/bin/qstatus" --version 2>&1)"
 code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 ''',
     "distribution.piped_install": '''setup_env
 stage_project_copy
 build_dist_copy >/dev/null 2>&1 || fail "dist build failed"
-installer="$STAGED_PROJECT/dist/qstatus-1.0.0-install.sh"
+installer="$STAGED_PROJECT/dist/qstatus-1.1.0-install.sh"
 [ -x "$installer" ] || fail "build.sh should produce an executable installer"
 out="$(cat "$installer" | bash 2>&1)"
 code=$?
@@ -320,7 +320,7 @@ assert_file_exists "$HOME/.local/lib/qstatus/bin/$JAR_NAME"
 out="$("$HOME/.local/bin/qstatus" --version 2>&1)"
 code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 ''',
     "workflow.wait_for_up": '''setup_env
 cat >"$TEST_DIR/mock-bin/curl" <<'EOF'

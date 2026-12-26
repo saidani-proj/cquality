@@ -21,6 +21,6 @@ assert_file_exists "$HOME/.local/lib/qstatus/bin/$JAR_NAME"
 out="$("$HOME/.local/bin/qstatus" --version 2>&1)"
 code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 
 echo "ok: distribution.self_contained_install"

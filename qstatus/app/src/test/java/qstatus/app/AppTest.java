@@ -71,13 +71,13 @@ public class AppTest extends StandardTest {
   @Test
   public void testExecuteVersionLong() throws AppException {
     appExecute(new String[] { "--version" });
-    assertEquals("1.0.0" + System.lineSeparator(), getOutContent().toString(StandardCharsets.UTF_8));
+    assertEquals("1.1.0" + System.lineSeparator(), getOutContent().toString(StandardCharsets.UTF_8));
   }
 
   @Test
   public void testExecuteVersionShort() throws AppException {
     appExecute(new String[] { "-v" });
-    assertEquals("1.0.0" + System.lineSeparator(), getOutContent().toString(StandardCharsets.UTF_8));
+    assertEquals("1.1.0" + System.lineSeparator(), getOutContent().toString(StandardCharsets.UTF_8));
   }
 
   @Test

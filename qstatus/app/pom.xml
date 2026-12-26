@@ -7,7 +7,7 @@ http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <groupId>org.qstatus</groupId>
     <artifactId>qstatus</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
 
     <name>qstatus</name>
     <url>https://github.com/saidani-proj/cquality</url>

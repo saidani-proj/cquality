@@ -37,7 +37,7 @@ if [ "${1:-}" = "-jar" ]; then
     jar="${1:-}"; shift
     [ -f "$jar" ] || { echo "mock java: jar not found: $jar" >&2; exit 1; }
     case "${1:-}" in
-        --version|-v) echo "1.0.0"; exit 0 ;;
+        --version|-v) echo "1.1.0"; exit 0 ;;
         *) echo "FAKE_JAVA"; exit 0 ;;
     esac
 fi

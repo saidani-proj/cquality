@@ -1,1 +1,1 @@
-qstatus-1.0.0-install.sh
+qstatus-1.1.0-install.sh
