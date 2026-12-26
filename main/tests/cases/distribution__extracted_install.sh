@@ -16,6 +16,6 @@ assert_eq "$code" "0" "exit code"
 assert_contains "$out" "installed cquality to"
 out="$("$HOME/.local/bin/cquality" --version 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 
 echo "ok: distribution.extracted_install"

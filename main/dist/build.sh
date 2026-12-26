@@ -18,12 +18,17 @@ set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(dirname "$here")"
+repo_root="$(cd "$root/.." && pwd)"
 
 "$root/src/build.sh"
 
-version="$(tr -d '[:space:]' < "$root/src/VERSION")"
+[ -s "$repo_root/VERSION" ] || {
+    echo "error: missing or empty $repo_root/VERSION" >&2
+    exit 1
+}
+version="$(tr -d '[:space:]' < "$repo_root/VERSION")"
 [ -n "$version" ] || {
-    echo "error: missing or empty $root/src/VERSION" >&2
+    echo "error: missing or empty $repo_root/VERSION" >&2
     exit 1
 }
 archive="cquality-${version}.tar.gz"
@@ -41,7 +46,7 @@ mkdir -p "$tmp/bin" "$tmp/commands" "$tmp/docker"
 cp "$root"/src/bin/*.sh "$tmp/bin/"
 cp "$root"/src/commands/*.sh "$tmp/commands/"
 cp "$root/src/docker/run.tar.gz" "$tmp/docker/"
-cp "$root/src/VERSION" "$tmp/VERSION"
+cp "$repo_root/VERSION" "$tmp/VERSION"
 cp "$root/src/install.sh" "$root/src/uninstall.sh" "$tmp/"
 chmod 755 "$tmp/install.sh" "$tmp/uninstall.sh" "$tmp"/bin/*.sh "$tmp"/commands/*.sh
 

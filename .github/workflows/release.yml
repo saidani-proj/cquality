@@ -20,10 +20,10 @@ jobs:
       - name: Check tag matches project versions
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          main_version="$(tr -d '[:space:]' < main/src/VERSION)"
+          main_version="$(tr -d '[:space:]' < VERSION)"
           qstatus_version="$(sed -n 's:.*<version>\([0-9][0-9.]*\)</version>.*:\1:p' qstatus/app/pom.xml | head -1)"
           if [ "$tag" != "$main_version" ]; then
-            echo "tag $GITHUB_REF_NAME does not match main/src/VERSION ($main_version)" >&2
+            echo "tag $GITHUB_REF_NAME does not match VERSION ($main_version)" >&2
             exit 1
           fi
           if [ "$tag" != "$qstatus_version" ]; then

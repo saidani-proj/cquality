@@ -17,10 +17,10 @@ cases:
     children:
       - name: flag_long
         command: cquality --version
-        expect: '"1.0.0", code 0'
+        expect: '"1.1.0", code 0'
       - name: flag_short
         command: cquality -v
-        expect: '"1.0.0", code 0'
+        expect: '"1.1.0", code 0'
 
   - name: unknown_command
     command: cquality foobar
@@ -409,7 +409,7 @@ cases:
     children:
       - name: build_archive
         command: ./dist/build.sh
-        expect: builds cquality-1.0.0.tar.gz and the installers
+        expect: builds cquality-1.1.0.tar.gz and the installers
       - name: archive_layout
         expect: archive contains bin/ (including the uninstaller payload), commands/, docker/, VERSION, install.sh and uninstall.sh with executable bits
       - name: reproducible_archive
@@ -417,7 +417,7 @@ cases:
       - name: extracted_install
         expect: archive extracts to a tree whose install.sh installs a working cquality
       - name: self_contained_install
-        command: ./dist/cquality-1.0.0-install.sh
+        command: ./dist/cquality-1.1.0-install.sh
         expect: builds a single-file installer that installs cquality without an archive next to it
       - name: piped_install
         expect: the installer piped to bash uses the embedded archive and installs cquality

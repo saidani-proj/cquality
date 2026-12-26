@@ -7,7 +7,7 @@ BIN_DIR="$(dirname "$SCRIPT_PATH")"
 source "$BIN_DIR/common.sh"
 
 VERSION=""
-for candidate in "$BIN_DIR/../VERSION" "$BIN_DIR/../../VERSION"; do
+for candidate in "$BIN_DIR/../VERSION" "$BIN_DIR/../../../VERSION"; do
     if [ -f "$candidate" ]; then
         VERSION="$(tr -d '[:space:]' <"$candidate")"
         break

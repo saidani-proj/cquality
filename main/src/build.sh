@@ -10,9 +10,10 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
+repo_root="$(cd "$here/../.." && pwd)"
 
-[ -s "$here/VERSION" ] || {
-    echo "error: missing or empty $here/VERSION" >&2
+[ -s "$repo_root/VERSION" ] || {
+    echo "error: missing or empty $repo_root/VERSION" >&2
     exit 1
 }
 

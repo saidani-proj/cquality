@@ -152,7 +152,9 @@ memory limits, custom SonarQube versions) is available in
 
 ## Development
 
-The source tree and the installed release share the same layout:
+The runtime payload layout (`bin/`, `commands/` and `docker/` side by side) is
+shared by the source tree and the installed release. The cquality version lives
+in the repository-root `VERSION` file.
 
 - `src/bin/`: dispatcher, uninstaller payload and shared helpers.
 - `src/commands/`: command implementations (`new`, `factory`, `config`,

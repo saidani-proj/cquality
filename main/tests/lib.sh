@@ -6,6 +6,7 @@ SOURCE_CQUALITY="$PROJECT_DIR/src/bin/cquality.sh"
 INSTALL_SH="$PROJECT_DIR/src/install.sh"
 UNINSTALL_SH="$PROJECT_DIR/src/uninstall.sh"
 BUILD_SH="$PROJECT_DIR/dist/build.sh"
+VERSION_FILE="$PROJECT_DIR/../VERSION"
 
 # The source tree and the installed (release) layout both keep bin/, commands/
 # and docker/ side by side:
@@ -17,7 +18,7 @@ stage_runtime() {
     cp "$PROJECT_DIR"/src/bin/*.sh "$runtime/bin/"
     cp "$PROJECT_DIR"/src/commands/*.sh "$runtime/commands/"
     cp "$PROJECT_DIR/src/docker/run.tar.gz" "$runtime/docker/"
-    cp "$PROJECT_DIR/src/VERSION" "$runtime/VERSION"
+    cp "$VERSION_FILE" "$runtime/VERSION"
     chmod 755 "$runtime"/bin/*.sh "$runtime"/commands/*.sh
     export RUNTIME_DIR="$runtime"
     export CQUALITY="$runtime/bin/cquality.sh"
@@ -91,6 +92,7 @@ stage_project_copy() {
     mkdir -p "$STAGED_PROJECT"
     cp -R "$PROJECT_DIR/src" "$PROJECT_DIR/dist" "$STAGED_PROJECT/"
     cp "$PROJECT_DIR/.shellcheckrc" "$STAGED_PROJECT/"
+    cp "$VERSION_FILE" "$STAGED_PROJECT/../VERSION"
 }
 
 build_project_copy() { (cd "$STAGED_PROJECT/dist" && ./build.sh); }

@@ -78,8 +78,10 @@ if [ -e "$bin_dir/cquality" ] || [ -L "$bin_dir/cquality" ] ||
     rm -rf "$lib_dir"
 fi
 
-[ -s "$here/VERSION" ] || {
-    echo "error: missing or empty $here/VERSION" >&2
+version_file="$here/VERSION"
+[ -s "$version_file" ] || version_file="$here/../../VERSION"
+[ -s "$version_file" ] || {
+    echo "error: missing or empty VERSION" >&2
     exit 1
 }
 
@@ -87,7 +89,7 @@ mkdir -p "$lib_dir/docker"
 cp -R "$src_bin" "$lib_dir/bin"
 cp -R "$src_commands" "$lib_dir/commands"
 cp "$src_docker" "$lib_dir/docker/run.tar.gz"
-cp "$here/VERSION" "$lib_dir/VERSION"
+cp "$version_file" "$lib_dir/VERSION"
 chmod 755 "$lib_dir/bin/"*.sh "$lib_dir"/commands/*.sh
 ln -sf "$lib_dir/bin/cquality.sh" "$bin_dir/cquality"
 ln -sf "$lib_dir/bin/cquality-uninstall.sh" "$bin_dir/cquality-uninstall"

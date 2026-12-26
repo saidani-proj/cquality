@@ -49,19 +49,21 @@ default unless `--keep-data` is passed).
 
 | Path | Role |
 | ---- | ---- |
+| `VERSION` (repository root) | Single source of truth for the cquality version, read by the dispatcher, build scripts, installer and release workflow. |
 | `src/bin/` | Dispatcher (`cquality.sh`), uninstaller payload, and shared libraries (`common.sh`, `config.sh`). |
 | `src/commands/` | One script per public command, plus internal helpers: `copy-from-container.sh`, `archive-config.sh`, `copy-to-container.sh`. |
 | `src/docker/` | `run.sh` executed inside the container, `archive-run.sh` build helper, and the generated `run.tar.gz`. |
-| `src/` | `VERSION`, `build.sh`, `install.sh`, `uninstall.sh`. |
+| `src/` | `build.sh`, `install.sh`, `uninstall.sh`. |
 | `dist/` | Release builder, installer template, generated archive, versioned installer and versionless `cquality-install.sh` symlink. |
 | `tests/` | `CASES.yaml`, test generator, harness, mock Docker and generated cases. |
 | `doc/` | [User manual](User-manual.md) and this architecture document. |
 | `.github/workflows/cquality-build+test.yml` (repository root) | Lint, build and test pipeline. |
 | `Makefile` | `build`, `dist`, `test` and `lint` shortcuts. |
 
-The source tree and the installed tree share the same relative layout:
-`bin/`, `commands/` and `docker/` are siblings. This is why the scripts need no
-path special cases between development and installation.
+The runtime payload layout (`bin/`, `commands/` and `docker/` are siblings) is
+shared by the source tree's `src/` directory, the release archive and the
+installed tree. The source tree keeps `VERSION` at the repository root, while
+release staging and installation place a copy next to the payload.
 
 ## Installed layout
 
@@ -176,17 +178,18 @@ confirmation.
 
 ## Versioning and release
 
-`src/VERSION` is the single source of truth. The dispatcher, build scripts and
-installer all read it.
+`VERSION` at the repository root is the single source of truth. The
+dispatcher, build scripts, installer and release workflow all read it, and the
+release archive stages a copy at its root.
 
-- `src/build.sh` checks `VERSION`, runs `bash -n` on every script, runs
-  ShellCheck and `shfmt -d -i 4 -ci` when available, then rebuilds
+- `src/build.sh` checks the repository-root `VERSION`, runs `bash -n` on every
+  script, runs ShellCheck and `shfmt -d -i 4 -ci` when available, then rebuilds
   `docker/run.tar.gz`.
-- `dist/build.sh` stages `bin/`, `commands/`, `docker/`, `VERSION`,
-  `install.sh` and `uninstall.sh`, then creates the release archive with stable
-  tar metadata and `gzip -9n` so builds are reproducible. It also creates the
-  self-contained versioned installer and a versionless `cquality-install.sh`
-  symlink to it, published for the stable
+- `dist/build.sh` reads the repository-root `VERSION` and stages `bin/`,
+  `commands/`, `docker/`, `VERSION`, `install.sh` and `uninstall.sh`, then
+  creates the release archive with stable tar metadata and `gzip -9n` so builds
+  are reproducible. It also creates the self-contained versioned installer and
+  a versionless `cquality-install.sh` symlink to it, published for the stable
   `releases/latest/download/cquality-install.sh` link.
 - The installer decodes the archive embedded in its here-document, both when
   run from disk and when piped through `curl` to bash.

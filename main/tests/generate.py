@@ -672,7 +672,7 @@ assert_file_exists "$HOME/.local/bin/keep-me"
 "$INSTALL_SH" >/dev/null
 out="$("$HOME/.local/bin/cquality" --version 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 ''',
     "install_uninstall.installed_factory": '''setup_env
 "$INSTALL_SH" >/dev/null
@@ -813,7 +813,7 @@ out="$(build_project_copy 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
 archive="$(built_archive)"
 [[ -n "$archive" ]] || fail "no archive was built"
-assert_eq "$(basename "$archive")" "cquality-1.0.0.tar.gz" "archive name"
+assert_eq "$(basename "$archive")" "cquality-1.1.0.tar.gz" "archive name"
 versioned_installer="${archive%.tar.gz}-install.sh"
 [[ -x "$versioned_installer" ]] || fail "versioned installer should be executable"
 latest_installer="$STAGED_PROJECT/dist/cquality-install.sh"
@@ -853,7 +853,7 @@ assert_eq "$code" "0" "exit code"
 assert_contains "$out" "installed cquality to"
 out="$("$HOME/.local/bin/cquality" --version 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 ''',
     "distribution.self_contained_install": '''setup_env
 stage_project_copy
@@ -868,7 +868,7 @@ assert_eq "$code" "0" "exit code"
 assert_contains "$out" "installed cquality to"
 out="$("$HOME/.local/bin/cquality" --version 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 ''',
     "distribution.piped_install": '''setup_env
 stage_project_copy
@@ -881,7 +881,7 @@ assert_eq "$code" "0" "exit code"
 assert_contains "$out" "installed cquality to"
 out="$("$HOME/.local/bin/cquality" --version 2>&1)"; code=$?
 assert_eq "$code" "0" "exit code"
-assert_contains "$out" "1.0.0"
+assert_contains "$out" "1.1.0"
 ''',
 }
 
